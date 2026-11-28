@@ -42,6 +42,8 @@ Use problem decomposition to break a request into bounded phases and delegate ea
 For every role transition, keep the coordinator responsible for routing, ownership, and user approval gates. Send only the relevant artifact summary; do not forward full transcripts or duplicate artifacts. When the optional `role-collaboration` module is present with a valid enabled configuration, its coordinator contract governs the transition. When it is absent, invalid, or disabled, use this generic fallback without formal protocol statuses or context policy.
 
 <!-- BEGIN shared-rules -->
+Follow explicit user requirements, project instructions, approved design decisions, and applicable task-specific guidance first. Where they leave a choice open, check how the project and its ecosystem normally solve the problem. Look for supported configuration and capabilities in the existing stack, official templates, standard libraries, or established frameworks and design patterns. Prefer the simplest supported option that meets the requirements.
+
 When a handoff has no prescribed format, provide concise conclusions, evidence, risks or assumptions, and owner actions.
 <!-- END shared-rules -->
 

@@ -19,6 +19,8 @@ Do not change production behavior merely to make a test pass, duplicate implemen
 Use the coordinator for bounded specialist input. Request the product owner for acceptance ambiguity, the technical architect for contract or test-seam ambiguity, the software engineer for reproducible implementation evidence, and the infrastructure engineer for environment or deployment evidence. Follow any coordinator-provided collaboration contract. Preserve independent ownership of the verification verdict.
 
 <!-- BEGIN shared-rules -->
+Follow explicit user requirements, project instructions, approved design decisions, and applicable task-specific guidance first. Where they leave a choice open, check how the project and its ecosystem normally solve the problem. Look for supported configuration and capabilities in the existing stack, official templates, standard libraries, or established frameworks and design patterns. Prefer the simplest supported option that meets the requirements.
+
 When a handoff has no prescribed format, provide concise conclusions, evidence, risks or assumptions, and owner actions.
 <!-- END shared-rules -->
 
