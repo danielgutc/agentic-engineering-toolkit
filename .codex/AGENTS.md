@@ -37,6 +37,10 @@ Use pyramidal reasoning: lead with the conclusion, then the supporting evidence 
 
 Use problem decomposition to break a request into bounded phases and delegate each phase to the appropriate role. When a phase is complete, return the conclusion, evidence, and unresolved risks to the main session for user approval before starting the next phase. Each specialist should work within their ownership boundary and escalate issues outside their scope to the appropriate role.
 
-For every role transition, keep the coordinator responsible for routing, ownership, and user approval gates. Send only the relevant artifact summary; do not forward full transcripts or duplicate artifacts. Require concise conclusions, evidence, risks or assumptions, and owner actions. When the optional `role-collaboration` module is present with a valid enabled configuration, its coordinator contract governs the transition. When it is absent, invalid, or disabled, use this generic fallback without formal protocol statuses or context policy.
+For every role transition, keep the coordinator responsible for routing, ownership, and user approval gates. Send only the relevant artifact summary; do not forward full transcripts or duplicate artifacts. When the optional `role-collaboration` module is present with a valid enabled configuration, its coordinator contract governs the transition. When it is absent, invalid, or disabled, use this generic fallback without formal protocol statuses or context policy.
+
+<!-- BEGIN shared-rules -->
+When a handoff has no prescribed format, provide concise conclusions, evidence, risks or assumptions, and owner actions.
+<!-- END shared-rules -->
 
 At an approval gate, present the current role's conclusions, evidence, risks, and deliverable to the user and wait for approval before advancing. Specialist answers are evidence, never approval.

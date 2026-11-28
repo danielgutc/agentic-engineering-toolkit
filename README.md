@@ -44,7 +44,9 @@ Coordinator routing, role ownership, and user approval gates are always active. 
 
 Custom agents contain reusable engineering lifecycle rules but no project-specific architecture. They inherit applicable project instructions and route repeatable work to relevant skills.
 
-Codex TOML files are canonical for shared role instructions. Run `./scripts/maintenance/sync-copilot-agents.ps1` after changing them; the generated Copilot profiles preserve those instructions and reasoning effort, inherit the Copilot host's model selection, and record the canonical Codex model as metadata. Copilot role-to-model routing for newly launched agents is documented separately in `.github/copilot-instructions.md`.
+Both coordinators and all Codex and Copilot agents include the rules from [instructions/shared-rules.md](instructions/shared-rules.md). The installer checks that these rules and the generated profiles are current before copying any agents or skills. If validation reports stale instructions, run `./scripts/maintenance/sync-copilot-agents.ps1` and retry the install.
+
+Codex TOML files are canonical for role-specific instructions. Run `./scripts/maintenance/sync-copilot-agents.ps1` after changing them; the generated Copilot profiles preserve those instructions and reasoning effort, inherit the Copilot host's model selection, and record the canonical Codex model as metadata. Copilot role-to-model routing for newly launched agents is documented separately in `.github/copilot-instructions.md`.
 
 ## Execution and collaboration
 

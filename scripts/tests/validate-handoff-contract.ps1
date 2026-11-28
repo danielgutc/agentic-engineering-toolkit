@@ -11,11 +11,15 @@ $routingPaths = @(
 )
 $errors = [System.Collections.Generic.List[string]]::new()
 
+$sharedRules = Get-Content -LiteralPath (Join-Path $repositoryRoot 'instructions/shared-rules.md') -Raw
+if ($sharedRules -notmatch 'concise conclusions, evidence, risks or assumptions, and owner actions') {
+    $errors.Add('The shared rules must describe the default handoff contents.')
+}
+
 foreach ($path in $routingPaths) {
     $content = Get-Content -LiteralPath $path -Raw
     foreach ($phrase in @(
             'coordinator responsible for routing, ownership, and user approval gates',
-            'concise conclusions, evidence, risks or assumptions, and owner actions',
             'optional `role-collaboration` module'
         )) {
         if ($content -notmatch [regex]::Escape($phrase)) {
