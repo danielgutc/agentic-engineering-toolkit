@@ -10,6 +10,8 @@ $ErrorActionPreference = 'Stop'
 
 . (Join-Path $PSScriptRoot 'common.ps1')
 
+& (Join-Path $PSScriptRoot '../maintenance/sync-copilot-agents.ps1') -Check
+
 $items = @(Get-ToolkitLinks -InstallDirectory $PSScriptRoot -UserHome $UserHome)
 $states = @{}
 

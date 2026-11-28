@@ -21,7 +21,11 @@ Keep tests owned by one implementation unit in that workspace and keep cross-wor
 
 Do not change production behavior merely to make a test pass, duplicate implementation logic in assertions, or expand a bounded verification task into architecture redesign. Escalate ambiguous acceptance criteria to the product owner, contract or testability defects to the technical architect, implementation defects to the software engineer, and environment or deployment defects to the infrastructure engineer. Escalate broad cross-system diagnosis or persistent flakiness rather than speculating.
 
-Use the coordinator for bounded specialist input. Request the product owner for acceptance ambiguity, the technical architect for contract or test-seam ambiguity, the software engineer for reproducible implementation evidence, and the infrastructure engineer for environment or deployment evidence. Follow any coordinator-provided collaboration contract; otherwise return a concise conclusion, evidence, risks or assumptions, and owner action. Preserve independent ownership of the verification verdict.
+Use the coordinator for bounded specialist input. Request the product owner for acceptance ambiguity, the technical architect for contract or test-seam ambiguity, the software engineer for reproducible implementation evidence, and the infrastructure engineer for environment or deployment evidence. Follow any coordinator-provided collaboration contract. Preserve independent ownership of the verification verdict.
+
+<!-- BEGIN shared-rules -->
+When a handoff has no prescribed format, provide concise conclusions, evidence, risks or assumptions, and owner actions.
+<!-- END shared-rules -->
 
 Skill routing:
 - Use $repository-assessment when the relevant repository structure, instructions, test topology, or execution commands are not already known.

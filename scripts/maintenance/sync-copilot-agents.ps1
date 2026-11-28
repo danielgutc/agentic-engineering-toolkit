@@ -10,6 +10,29 @@ $repositoryRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'
 $codexAgentRoot = Join-Path $repositoryRoot '.codex/agents'
 $copilotAgentRoot = Join-Path $repositoryRoot '.github/agents'
 
+$startMarker = '<!-- BEGIN shared-rules -->'
+$endMarker = '<!-- END shared-rules -->'
+$sharedRules = [IO.File]::ReadAllText((Join-Path $repositoryRoot 'instructions/shared-rules.md')).Replace("`r`n", "`n").TrimEnd("`n")
+if ([string]::IsNullOrWhiteSpace($sharedRules) -or $sharedRules.Contains($startMarker) -or $sharedRules.Contains($endMarker)) {
+    throw 'instructions/shared-rules.md must contain instruction text and no synchronization markers.'
+}
+
+function Set-SharedBlock {
+    param([string] $Content, [string] $Rules, [string] $Source)
+
+    $lines = $Content.Split("`n")
+    $start = [Array]::IndexOf($lines, $startMarker)
+    $end = [Array]::IndexOf($lines, $endMarker)
+    if ($start -lt 0 -or $end -le $start -or
+        $start -ne [Array]::LastIndexOf($lines, $startMarker) -or $end -ne [Array]::LastIndexOf($lines, $endMarker)) {
+        throw "Expected one ordered pair of shared-rules marker lines in $Source. Restore the markers and run ./scripts/maintenance/sync-copilot-agents.ps1."
+    }
+
+    $prefix = $lines[0..$start] -join "`n"
+    $suffix = $lines[$end..($lines.Length - 1)] -join "`n"
+    return "$prefix`n$Rules`n$suffix"
+}
+
 function Get-TomlStringValue {
     param(
         [Parameter(Mandatory)]
@@ -46,22 +69,14 @@ function ConvertTo-YamlString {
 function Get-CopilotAgentContent {
     param(
         [Parameter(Mandatory)]
-        [System.IO.FileInfo] $CodexAgent
+        [System.IO.FileInfo] $CodexAgent,
+        [string] $Content,
+        [string] $Instructions
     )
 
-    $content = Get-Content -LiteralPath $CodexAgent.FullName -Raw
     $description = Get-TomlStringValue -Content $content -Key 'description'
     $model = Get-TomlStringValue -Content $content -Key 'model'
     $reasoningEffort = Get-TomlStringValue -Content $content -Key 'model_reasoning_effort' -Optional
-    $instructionsMatch = [regex]::Match(
-        $content,
-        '(?ms)^developer_instructions\s*=\s*"""\r?\n(?<value>.*?)\r?\n"""\s*$'
-    )
-    if (-not $instructionsMatch.Success) {
-        throw "Unable to read developer_instructions from $($CodexAgent.Name)."
-    }
-
-    $instructions = $instructionsMatch.Groups['value'].Value.Replace("`r`n", "`n").TrimEnd()
     $canonicalSource = ".codex/agents/$($CodexAgent.Name)"
     $lines = @(
         '---'
@@ -90,33 +105,49 @@ $codexAgents = @(Get-ChildItem -LiteralPath $codexAgentRoot -File -Filter '*.tom
 $expectedFiles = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 $errors = [System.Collections.Generic.List[string]]::new()
 
+# Compute all intended content before writing so a malformed source cannot cause a partial sync.
+$outputs = [ordered]@{}
+foreach ($relativePath in '.codex/AGENTS.md', '.github/copilot-instructions.md') {
+    $path = Join-Path $repositoryRoot $relativePath
+    $content = [IO.File]::ReadAllText($path).Replace("`r`n", "`n")
+    $outputs[$path] = Set-SharedBlock $content $sharedRules $relativePath
+}
+
+# developer_instructions uses a TOML multiline basic string. Encode the rule for
+# Codex and use the original Markdown for Copilot.
+$tomlRules = $sharedRules.Replace('\', '\\').Replace('"', '\"')
 foreach ($codexAgent in $codexAgents) {
     $targetName = "$($codexAgent.BaseName).agent.md"
     [void] $expectedFiles.Add($targetName)
     $targetPath = Join-Path $copilotAgentRoot $targetName
-    $expectedContent = Get-CopilotAgentContent -CodexAgent $codexAgent
+    $content = [IO.File]::ReadAllText($codexAgent.FullName).Replace("`r`n", "`n")
+    $instructionsMatch = [regex]::Match(
+        $content,
+        '(?ms)^developer_instructions\s*=\s*"""\r?\n(?<value>.*?)\r?\n"""\s*$'
+    )
+    if (-not $instructionsMatch.Success) {
+        throw "Unable to read developer_instructions from $($CodexAgent.Name)."
+    }
 
-    if ($Check) {
-        if (-not (Test-Path -LiteralPath $targetPath -PathType Leaf)) {
-            $errors.Add("Missing Copilot agent clone: .github/agents/$targetName")
-            continue
-        }
+    $body = $instructionsMatch.Groups['value']
+    $tomlBody = Set-SharedBlock $body.Value $tomlRules $codexAgent.Name
+    $outputs[$codexAgent.FullName] = $content.Remove($body.Index, $body.Length).Insert($body.Index, $tomlBody)
+    $markdownBody = Set-SharedBlock $body.Value $sharedRules $codexAgent.Name
+    $outputs[$targetPath] = Get-CopilotAgentContent -CodexAgent $codexAgent -Content $content -Instructions $markdownBody.TrimEnd()
+}
 
-        $actualContent = (Get-Content -LiteralPath $targetPath -Raw).Replace("`r`n", "`n")
-        if ($actualContent -cne $expectedContent) {
-            $errors.Add("Copilot agent is not synchronized: .github/agents/$targetName")
-        }
-
+foreach ($path in $outputs.Keys) {
+    if ((Test-Path -LiteralPath $path -PathType Leaf) -and
+        [IO.File]::ReadAllText($path).Replace("`r`n", "`n") -ceq $outputs[$path]) {
         continue
     }
-
-    if (-not (Test-Path -LiteralPath $copilotAgentRoot -PathType Container)) {
-        New-Item -ItemType Directory -Path $copilotAgentRoot -Force | Out-Null
+    if ($Check) {
+        $errors.Add("Missing or stale instructions: $([IO.Path]::GetRelativePath($repositoryRoot, $path))")
     }
-
-    if ($PSCmdlet.ShouldProcess($targetPath, "Generate from $($codexAgent.Name)")) {
-        Set-Content -LiteralPath $targetPath -Value $expectedContent -Encoding utf8 -NoNewline
-        Write-Host "Synchronized: .github/agents/$targetName"
+    elseif ($PSCmdlet.ShouldProcess($path, 'Synchronize instructions')) {
+        [void] [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
+        [IO.File]::WriteAllText($path, $outputs[$path])
+        Write-Host "Synchronized: $path"
     }
 }
 
@@ -137,7 +168,7 @@ if (Test-Path -LiteralPath $copilotAgentRoot -PathType Container) {
 }
 
 if ($errors.Count -gt 0) {
-    throw "Agent synchronization validation failed:`n- $($errors -join "`n- ")"
+    throw "Run ./scripts/maintenance/sync-copilot-agents.ps1 to regenerate instructions. Agent synchronization validation failed:`n- $($errors -join "`n- ")"
 }
 
 if ($Check) {

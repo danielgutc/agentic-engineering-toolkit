@@ -24,6 +24,7 @@
 - Treat `.codex/agents/*.toml` as the canonical agent definitions and `.github/agents/*.agent.md` as generated Copilot clones.
 - Keep Copilot-only model overrides in Copilot synchronization tooling; do not add Copilot settings to canonical Codex agent definitions.
 - Keep every Codex and Copilot agent synchronized. After changing a canonical agent, run `./scripts/maintenance/sync-copilot-agents.ps1` and commit both formats together.
+- Edit the shared instruction block in `instructions/shared-rules.md`. Keep one pair of `<!-- BEGIN shared-rules -->` and `<!-- END shared-rules -->` marker lines in each coordinator and inside each role’s `developer_instructions`. Run `./scripts/maintenance/sync-copilot-agents.ps1` and commit all generated changes together. The installer runs the same script with `-Check` before copying any files.
 - Never edit a generated Copilot agent directly; update its canonical Codex TOML and regenerate it.
 - Maintain the canonical flow from product owner to solutions architect, technical architect, software and infrastructure engineers, and test engineer.
 - Preserve abstraction levels and artifact ownership; return scope changes to the role that owns the affected decision.
