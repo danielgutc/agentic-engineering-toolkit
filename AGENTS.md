@@ -5,7 +5,7 @@ This repository is a project-neutral toolkit of Codex and GitHub Copilot agents 
 ## Agent and skill changes
 
 - Treat `.codex/agents/*.toml` as canonical; do not edit generated `.github/agents/*.agent.md` files directly.
-- Edit shared coordinator and role instructions in `instructions/shared-rules.md`. After changing that file or a Codex agent TOML, run `./scripts/maintenance/sync-copilot-agents.ps1` and commit the synchronized files together.
+- After changing a Codex agent TOML, run `./scripts/maintenance/sync-copilot-agents.ps1` to regenerate Copilot profiles.
 - Keep agent and skill references valid, and avoid adding project-specific rules to reusable agent or skill definitions.
 - Update `README.md` for user-facing behavior and `CONTRIBUTING.md` for toolkit maintenance conventions.
 

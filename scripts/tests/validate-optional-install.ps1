@@ -18,37 +18,27 @@ function Assert-TemporaryPath {
 try {
     $installRoot = Join-Path $temporaryRoot 'scripts/install'
     $userHome = Join-Path $temporaryRoot 'user'
-    [void] [IO.Directory]::CreateDirectory($temporaryRoot)
-    foreach ($entry in '.codex', '.github', '.agents', 'instructions', 'scripts') {
-        Copy-Item -LiteralPath (Join-Path $repositoryRoot $entry) -Destination $temporaryRoot -Recurse -Force
-    }
-    $moduleSource = Join-Path $temporaryRoot '.agents/skills/role-collaboration'
-    [void] [IO.Directory]::CreateDirectory($moduleSource)
-    $optionalTarget = Join-Path $userHome '.agents/skills/role-collaboration'
-    $requiredTarget = Join-Path $userHome '.codex/AGENTS.md'
-    $rulePath = Join-Path $temporaryRoot 'instructions/shared-rules.md'
-    $probe = 'Record "handoff" evidence from C:\example.'
-    Add-Content -LiteralPath $rulePath -Value $probe
+    $moduleSource = Join-Path $temporaryRoot 'optional-module'
+    $requiredSource = Join-Path $temporaryRoot 'required.txt'
+    New-Item -ItemType Directory -Path $installRoot, $moduleSource -Force | Out-Null
+    Set-Content -LiteralPath (Join-Path $moduleSource 'module.txt') -Value 'optional' -NoNewline
+    Set-Content -LiteralPath $requiredSource -Value 'required' -NoNewline
+    Copy-Item -LiteralPath (Join-Path $repositoryRoot 'scripts/install/common.ps1') -Destination $installRoot
+    Copy-Item -LiteralPath (Join-Path $repositoryRoot 'scripts/install/copy.ps1') -Destination $installRoot
+    Copy-Item -LiteralPath (Join-Path $repositoryRoot 'scripts/install/status.ps1') -Destination $installRoot
+    Copy-Item -LiteralPath (Join-Path $repositoryRoot 'scripts/install/unlink.ps1') -Destination $installRoot
+    @'
+{
+  "links": [
+    { "name": "required", "kind": "file", "source": "required.txt", "target": ".codex/required.txt" },
+    { "name": "optional", "kind": "directory", "source": "optional-module", "target": ".agents/skills/optional-module", "optional": true, "feature": "role-collaboration" }
+  ]
+}
+'@ | Set-Content -LiteralPath (Join-Path $installRoot 'links.json') -NoNewline
 
-    foreach ($forceInstall in $false, $true) {
-        try {
-            & (Join-Path $installRoot 'copy.ps1') -UserHome $userHome -Force:$forceInstall
-            throw 'Install accepted stale shared rules.'
-        }
-        catch {
-            if ($_.Exception.Message -notlike '*Missing or stale instructions*') { throw }
-        }
-        if (Test-Path -LiteralPath $userHome) { throw 'Stale install wrote to the user profile.' }
-    }
-
-    & (Join-Path $temporaryRoot 'scripts/maintenance/sync-copilot-agents.ps1')
     & (Join-Path $installRoot 'copy.ps1') -UserHome $userHome
-    $manifest = Get-Content -LiteralPath (Join-Path $installRoot 'links.json') -Raw | ConvertFrom-Json
-    foreach ($entry in $manifest.links | Where-Object { $_.source -match '^(\.codex/|\.github/)' }) {
-        $expected = if ($entry.target.EndsWith('.toml')) { 'Record \"handoff\" evidence from C:\\example.' } else { $probe }
-        $installed = [IO.File]::ReadAllText((Join-Path $userHome $entry.target))
-        if (-not $installed.Contains($expected)) { throw "Missing updated shared rule in $($entry.target)." }
-    }
+    $optionalTarget = Join-Path $userHome '.agents/skills/optional-module'
+    $requiredTarget = Join-Path $userHome '.codex/required.txt'
     if (-not (Test-Path -LiteralPath $optionalTarget -PathType Container) -or -not (Test-Path -LiteralPath $requiredTarget -PathType Leaf)) {
         throw 'Initial isolated installation did not copy required and optional entries.'
     }
@@ -101,4 +91,4 @@ finally {
     }
 }
 
-Write-Host 'Validated shared-rule installation, stale-source rejection, orphan reporting, and scoped removal.'
+Write-Host 'Validated isolated optional installation, orphan reporting, and scoped removal.'
