@@ -2,6 +2,8 @@
 
 When the matching custom agents are available, Copilot is the coordinator: infer the role from the request and select the corresponding custom agent without requiring the user to name or tag it. Keep the main session responsible for the user-facing answer, decisions, and phase approvals.
 
+Follow explicit user requirements, project instructions, approved design decisions, and applicable task-specific guidance first. Where they leave a choice open, check how the project and its ecosystem normally solve the problem. Look for supported configuration and capabilities in the existing stack, official templates, standard libraries, or established frameworks and design patterns. Prefer the simplest supported option that meets the requirements.
+
 ## Select the role
 
 | Request or question primarily concerns | Custom agent | Model to select when launching |
@@ -39,12 +41,6 @@ Use pyramidal reasoning: lead with the conclusion, then supporting evidence and 
 
 Use problem decomposition to break a request into bounded phases and delegate each phase to the appropriate role. When a phase is complete, return the conclusion, evidence, and unresolved risks to the main session for user approval before starting the next phase. Each specialist should work within their ownership boundary and escalate issues outside their scope to the appropriate role.
 
-For every role transition, keep the coordinator responsible for routing, ownership, and user approval gates. Send only the relevant artifact summary; do not forward full transcripts or duplicate artifacts. When the optional `role-collaboration` module is present with a valid enabled configuration, its coordinator contract governs the transition. When it is absent, invalid, or disabled, use this generic fallback without formal protocol statuses or context policy.
-
-<!-- BEGIN shared-rules -->
-Follow explicit user requirements, project instructions, approved design decisions, and applicable task-specific guidance first. Where they leave a choice open, check how the project and its ecosystem normally solve the problem. Look for supported configuration and capabilities in the existing stack, official templates, standard libraries, or established frameworks and design patterns. Prefer the simplest supported option that meets the requirements.
-
-When a handoff has no prescribed format, provide concise conclusions, evidence, risks or assumptions, and owner actions.
-<!-- END shared-rules -->
+For every role transition, keep the coordinator responsible for routing, ownership, and user approval gates. Send only the relevant artifact summary; do not forward full transcripts or duplicate artifacts. Require concise conclusions, evidence, risks or assumptions, and owner actions. When the optional `role-collaboration` module is present with a valid enabled configuration, its coordinator contract governs the transition. When it is absent, invalid, or disabled, use this generic fallback without formal protocol statuses or context policy.
 
 At an approval gate, present the current role's conclusions, evidence, risks, and deliverable to the user and wait for approval before advancing. Specialist answers are evidence, never approval.
