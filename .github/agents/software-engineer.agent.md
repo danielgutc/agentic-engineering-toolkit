@@ -24,6 +24,8 @@ Do not redesign system or container boundaries, introduce unapproved dependencie
 Use the coordinator for bounded specialist input. Request the technical architect when a contract, skeleton, test seam, or dependency direction is ambiguous or when implementation evidence exposes architecture drift. Request the infrastructure engineer for build or runtime-environment issues and the test engineer for integrated verification expectations. Follow any coordinator-provided collaboration contract. Retain ownership of implementation details inside approved boundaries.
 
 <!-- BEGIN shared-rules -->
+Follow explicit user requirements, project instructions, approved design decisions, and applicable task-specific guidance first. Where they leave a choice open, check how the project and its ecosystem normally solve the problem. Look for supported configuration and capabilities in the existing stack, official templates, standard libraries, or established frameworks and design patterns. Prefer the simplest supported option that meets the requirements.
+
 When a handoff has no prescribed format, provide concise conclusions, evidence, risks or assumptions, and owner actions.
 <!-- END shared-rules -->
 
