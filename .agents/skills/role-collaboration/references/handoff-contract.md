@@ -43,6 +43,8 @@ Consult question: <one bounded child question>
 
 The coordinator owns all routing. At an approval gate, it presents conclusions, evidence, risks, and the deliverable to the user and waits. On an answer, it returns the concise result to the requester; on clarification, it resumes that same thread; on consultation, it creates one child with the original request as parent and increments depth. Do not create a child to a role already in the active path. Default limits are two nested levels and two clarification rounds.
 
+Prefer completion notifications while other work can continue. If the next step needs the specialist's result, use a bounded 60-second wait (`wait_agent` with `timeout_ms: 60000` in Codex). If it times out, wait again only if the result still blocks progress; avoid short polling loops.
+
 Use exactly one response status. Conditional response fields apply only to their matching status. Never infer the reported model from the requested model or a profile setting. A child answer is evidence, never phase approval; relay it to the immediate parent and resume the same requester thread. On `blocked`, unwind the missing evidence, decision owner, or approval to that requester.
 
 Keep one active child consultation per request. Allow at most two nested levels unless the user approves more, and at most two clarification rounds; then return `blocked`. If a proposed child role is already in the active request path, resume its existing thread instead of creating a cycle.

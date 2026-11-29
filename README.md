@@ -42,6 +42,8 @@ The root [`AGENTS.md`](AGENTS.md) contains repository-specific maintenance instr
 
 Coordinator routing, role ownership, and user approval gates are always active. The optional [`role-collaboration`](.agents/skills/role-collaboration/SKILL.md) module adds the structured handoff protocol and, independently, a context-minimization policy. Its module-local `config.json` enables both by default; set `enabled` to `false` to use the generic fallback, or set only `context_minimization` to `false` to retain the protocol without isolated-context guidance. Invalid or missing configuration safely uses the fallback.
 
+The handoff protocol prefers completion notifications and uses a 60-second wait when progress depends on a specialist's result. This is coordinator guidance, not a change to the host's default timeout.
+
 Custom agents contain reusable engineering lifecycle rules but no project-specific architecture. They inherit applicable project instructions and route repeatable work to relevant skills.
 
 Codex TOML files are canonical for shared role instructions. Run `./scripts/maintenance/sync-copilot-agents.ps1` after changing them; the generated Copilot profiles preserve those instructions and reasoning effort, inherit the Copilot host's model selection, and record the canonical Codex model as metadata. Copilot role-to-model routing for newly launched agents is documented separately in `.github/copilot-instructions.md`.
