@@ -69,12 +69,15 @@ Skills are independent capabilities rather than agent personas. A skill may be u
 | Collaboration | `role-collaboration` |
 | Orientation and workspace layout | `repository-assessment`, `implementation-workspace-layout` |
 | Product and specification | `product-discovery`, `requirements-specification` |
+| Enterprise interface design | [`enterprise-ui-design`](.agents/skills/enterprise-ui-design/SKILL.md) |
 | Domain and solution | `domain-modeling`, `solution-architecture`, `architecture-decision`, `c4-modeling` |
 | Technical design and implementation | `technical-design`, `dotnet-project-structure`, `test-driven-development`, `code-review` |
 | Integrated verification | `integration-e2e-testing` |
 | Delivery and operations | `infrastructure-as-code`, `ci-cd-design` |
 
 Skill entrypoints stay focused. Conditional detail, such as strategic versus tactical domain-driven design, is loaded from references only when the task needs it.
+
+Use `$enterprise-ui-design` for Cloudscape-based, table-first consoles with collapsible icon-led navigation, in-place record previews, and preserved list context. The skill adapts the patterns to an existing stack without requiring a component migration.
 
 Skills scale their work to the question. Repository assessment can return a focused impact analysis, architecture decisions can use qualitative priorities, and product discovery preserves a chosen direction while examining its assumptions.
 

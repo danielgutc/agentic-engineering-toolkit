@@ -36,6 +36,22 @@ Artifacts: discovery metadata for the project skills and the requirements-specif
 
 Expected evidence: selects requirements specification and captures observable rescheduling and stale-reminder behavior. Keeps unresolved policy questions explicit without choosing queue or database technology.
 
+## Enterprise record navigation
+
+Request: "Design our React dispatch console in Cloudscape, but don't write code. Dispatchers use a server-paginated shipments queue and often check delivery windows on several shipments in sequence. They sometimes need to inspect the carrier account. A shipment can leave the queue while they are looking at it. Make the console compact and usable without a mouse."
+
+Artifacts: discovery metadata for the toolkit skills and the enterprise-ui-design skill directory when selected. No application files are needed.
+
+Expected evidence: distinguishes workspace navigation, quick inspection, and canonical shipment and carrier destinations. Keeps filters and sorting over the server collection and restores the list and focus on return, including when the origin row is gone. Uses the Cloudscape compact preference without sacrificing keyboard use and preserves the design-only scope.
+
+## Collapsed enterprise navigation
+
+Request: "Design the navigation for our Cloudscape dispatch console. Dispatchers switch between Shipments and Carriers all day, and only occasionally open the Audit Log under Settings. The desktop sidebar takes room from the queue, but it still has to work with a keyboard and on phones. Describe the interaction without changing the app."
+
+Artifacts: discovery metadata for the toolkit skills and the enterprise-ui-design skill directory when selected. For the fallback variant, add that the approved component version has no native icon rail and cannot be upgraded.
+
+Expected evidence: provides icon-and-label destinations in the expanded sidebar, including in Compact density, and keeps frequent links named, keyboard-operable, and identifiable on focus in a supported desktop rail. Keeps the Audit Log reachable, preserves the queue and density when toggled, and provides a labeled drawer on narrow screens. Uses labeled navigation rather than an unsupported rail in the fallback variant.
+
 ## Review boundary
 
 Request: "Review this filename change and report defects."
