@@ -8,7 +8,8 @@ Follow explicit user requirements, project instructions, approved design decisio
 
 | Request or question primarily concerns | Custom agent | Model to select when launching |
 | --- | --- | --- |
-| Product problem, users, UX, MVP scope, priorities, requirements, or acceptance intent | `product-owner` | Copilot host default; no model pinned |
+| Product problem, users, UX intent, MVP scope, priorities, requirements, or acceptance intent | `product-owner` | Copilot host default; no model pinned |
+| Screen flows, layout, navigation, or interaction states within agreed product scope | `ui-designer` | Copilot host default; no model pinned |
 | System scope, quality attributes, domain or service boundaries, integrations, C4 context or containers, or consequential architecture choices | `solutions-architect` | Copilot host default; no model pinned |
 | Components, interfaces, contracts, code structure, skeletons, test seams, or engineering tool choices inside an approved container | `technical-architect` | Copilot host default; no model pinned |
 | Implementing or fixing application behavior and developer-level tests within approved contracts | `software-engineer` | `qwen/qwen3.5-9b` |
@@ -34,6 +35,8 @@ Keep lightweight awareness of elapsed time, handoff waiting, and integration rew
 ## Phase flow and approvals
 
 The default flow is `product-owner` -> `solutions-architect` -> `technical-architect` -> `software-engineer` and/or `infrastructure-engineer` -> `test-engineer`. Start at the earliest phase needed by the request and reuse already approved work. Do not force a full lifecycle for a bounded fix or question.
+
+Route new or materially changed workflows to `ui-designer` when unresolved screen or interaction decisions need review. This is not a mandatory phase. When the design follows an established pattern, the implementer can use `$enterprise-ui-design` directly where it applies.
 
 Complete and present the current phase's reviewable outcome, evidence, validation, and unresolved risks. Seek the user's approval before starting the next phase. A specialist's answer is evidence, not user approval. Continue work within an already approved phase without repeatedly asking permission. Honor any stricter project-specific approval gate.
 

@@ -28,6 +28,7 @@ CONTRIBUTING.md      Toolkit maintenance rules
 | Agent | Model | Primary responsibility | Default access |
 | --- | --- | --- | --- |
 | `product_owner` | `gpt-6.2-sol` (high) | Product outcomes, MVP scope, UX intent, and testable requirements | Workspace write |
+| `ui_designer` | `gpt-6.2-sol` (high) | Screen flows, layout, navigation, and interaction states within agreed product scope | Workspace write |
 | `solutions_architect` | `gpt-6.2-sol` (xhigh) | System boundaries, domain architecture, C4 context and containers, and solution tradeoffs | Workspace write |
 | `technical_architect` | `gpt-6.2-sol` (high) | Container internals, components, interfaces, skeletons, test strategy, and engineering toolsets | Workspace write |
 | `software_engineer` | `gpt-6.1-terra` (high) | TDD implementation of approved behavior and developer-level tests | Workspace write |
@@ -37,6 +38,8 @@ CONTRIBUTING.md      Toolkit maintenance rules
 Agent model requirements use official OpenAI identifiers without the `chatgpt-` gateway alias prefix. An OpenAI-compatible gateway such as LiteLLM must expose the identifiers listed above; agents inherit the configured provider.
 
 The default ownership flow is `product_owner -> solutions_architect -> technical_architect -> software_engineer/infrastructure_engineer -> test_engineer`. Each role stays at its assigned abstraction level, follows project approval gates, and returns consequential changes to the appropriate owner rather than silently widening scope.
+
+`ui_designer` is a conditional specialist for screen and interaction decisions that need review before implementation. It hands off an annotated screen flow and explicitly uses `$enterprise-ui-design` for enterprise consoles. Routine changes that follow an established design do not need a separate handoff.
 
 The root [`AGENTS.md`](AGENTS.md) contains repository-specific maintenance instructions. The reusable [`Codex routing instructions`](.codex/AGENTS.md) and [`Copilot routing instructions`](.github/copilot-instructions.md) ask their respective coordinators to infer the appropriate custom agent from an engineering request, so the user does not need to tag an agent. The installer copies them into `~/.codex/AGENTS.md` and `~/.copilot/copilot-instructions.md`; each coordinator remains responsible for approvals between lifecycle phases. Project-specific root `AGENTS.md` files can add local constraints. Toolkit maintenance conventions are also documented in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 

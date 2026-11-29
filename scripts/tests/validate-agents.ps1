@@ -14,6 +14,13 @@ $expectedAgents = [ordered]@{
         Sandbox = 'workspace-write'
         Skills = @('repository-assessment', 'product-discovery', 'requirements-specification', 'domain-modeling')
     }
+    'ui-designer.toml' = @{
+        Name = 'ui_designer'
+        Model = 'gpt-6.2-sol'
+        ReasoningEffort = 'high'
+        Sandbox = 'workspace-write'
+        Skills = @('repository-assessment', 'enterprise-ui-design')
+    }
     'solutions-architect.toml' = @{
         Name = 'solutions_architect'
         Model = 'gpt-6.2-sol'
@@ -57,6 +64,7 @@ $skillDirectory = Join-Path $repositoryRoot '.agents/skills'
 $knownSkills = @(Get-ChildItem -LiteralPath $skillDirectory -Directory | Select-Object -ExpandProperty Name)
 $routingPath = Join-Path $repositoryRoot '.codex/AGENTS.md'
 $routingInstructions = Get-Content -LiteralPath $routingPath -Raw
+$copilotRoutingInstructions = Get-Content -LiteralPath (Join-Path $repositoryRoot '.github/copilot-instructions.md') -Raw
 
 foreach ($file in $actualFiles) {
     if (-not $expectedAgents.Contains($file.Name)) {
@@ -74,6 +82,10 @@ foreach ($entry in $expectedAgents.GetEnumerator()) {
     $content = Get-Content -LiteralPath $path -Raw
     if ($routingInstructions -notmatch ('`' + [regex]::Escape($entry.Value.Name) + '`')) {
         $errors.Add("AGENTS.md does not route to '$($entry.Value.Name)'.")
+    }
+    $copilotName = [System.IO.Path]::GetFileNameWithoutExtension($entry.Key)
+    if ($copilotRoutingInstructions -notmatch ('`' + [regex]::Escape($copilotName) + '`')) {
+        $errors.Add("Copilot routing instructions do not route to '$copilotName'.")
     }
     $expectedName = [regex]::Escape($entry.Value.Name)
     $expectedModel = [regex]::Escape($entry.Value.Model)

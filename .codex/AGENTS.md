@@ -8,7 +8,8 @@ Follow explicit user requirements, project instructions, approved design decisio
 
 | Request or question primarily concerns | Custom agent |
 | --- | --- |
-| Product problem, users, UX, MVP scope, priorities, requirements, or acceptance intent | `product_owner` |
+| Product problem, users, UX intent, MVP scope, priorities, requirements, or acceptance intent | `product_owner` |
+| Screen flows, layout, navigation, or interaction states within agreed product scope | `ui_designer` |
 | System scope, quality attributes, domain or service boundaries, integrations, C4 context or containers, or consequential architecture choices | `solutions_architect` |
 | Components, interfaces, contracts, code structure, skeletons, test seams, or engineering tool choices inside an approved container | `technical_architect` |
 | Implementing or fixing application behavior and developer-level tests within approved contracts | `software_engineer` |
@@ -32,6 +33,8 @@ Keep lightweight awareness of elapsed time, handoff waiting, and integration rew
 ## Phase flow and approvals
 
 The default flow is `product_owner` -> `solutions_architect` -> `technical_architect` -> `software_engineer` and/or `infrastructure_engineer` -> `test_engineer`. Start at the earliest phase needed by the request and reuse already approved work. Do not force a full lifecycle for a bounded fix or question.
+
+Route new or materially changed workflows to `ui_designer` when unresolved screen or interaction decisions need review. This is not a mandatory phase. When the design follows an established pattern, the implementer can use `$enterprise-ui-design` directly where it applies.
 
 Complete and present the current phase's reviewable outcome, evidence, validation, and unresolved risks. Seek the user's approval before starting the next phase. A specialist's answer is evidence, not user approval. Continue work within an already approved phase without repeatedly asking permission. Honor any stricter project-specific approval gate.
 

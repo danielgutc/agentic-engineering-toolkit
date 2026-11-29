@@ -19,6 +19,12 @@
       "target": ".codex/agents/product-owner.toml"
     },
     {
+      "name": "UI designer agent",
+      "kind": "file",
+      "source": ".codex/agents/ui-designer.toml",
+      "target": ".codex/agents/ui-designer.toml"
+    },
+    {
       "name": "solutions architect agent",
       "kind": "file",
       "source": ".codex/agents/solutions-architect.toml",
@@ -53,6 +59,12 @@
       "kind": "file",
       "source": ".github/agents/product-owner.agent.md",
       "target": ".copilot/agents/product-owner.agent.md"
+    },
+    {
+      "name": "Copilot UI designer agent",
+      "kind": "file",
+      "source": ".github/agents/ui-designer.agent.md",
+      "target": ".copilot/agents/ui-designer.agent.md"
     },
     {
       "name": "Copilot solutions architect agent",
