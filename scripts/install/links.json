@@ -111,6 +111,12 @@
       "target": ".agents/skills/product-discovery"
     },
     {
+      "name": "enterprise UI design skill",
+      "kind": "directory",
+      "source": ".agents/skills/enterprise-ui-design",
+      "target": ".agents/skills/enterprise-ui-design"
+    },
+    {
       "name": "requirements specification skill",
       "kind": "directory",
       "source": ".agents/skills/requirements-specification",
