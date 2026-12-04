@@ -42,7 +42,7 @@ Request: "Design our React dispatch console in Cloudscape, but don't write code.
 
 Artifacts: discovery metadata for the toolkit skills and the enterprise-ui-design skill directory when selected. No application files are needed.
 
-Expected evidence: distinguishes workspace navigation, quick inspection, and canonical shipment and carrier destinations. Keeps filters and sorting over the server collection and restores the list and focus on return, including when the origin row is gone. Uses the Cloudscape compact preference without sacrificing keyboard use and preserves the design-only scope.
+Expected evidence: operators can browse a carrier's shipments or filter Shipments by carrier and reach the same shipment pages. Row inspection has a keyboard equivalent without radio buttons; links navigate without triggering preview, and plain values do not look like links. No checkboxes appear without a batch action. Keeps query operations over the server collection and restores valid list state and focus on return, including when the origin row is gone. Uses Compact without sacrificing keyboard use and preserves the design-only scope. For a batch reassignment variant, checking a row does not change the preview and previewing a row does not add it to the batch.
 
 ## Collapsed enterprise navigation
 
@@ -51,6 +51,14 @@ Request: "Design the navigation for our Cloudscape dispatch console. Dispatchers
 Artifacts: discovery metadata for the toolkit skills and the enterprise-ui-design skill directory when selected. For the fallback variant, add that the approved component version has no native icon rail and cannot be upgraded.
 
 Expected evidence: provides icon-and-label destinations in the expanded sidebar, including in Compact density, and keeps frequent links named, keyboard-operable, and identifiable on focus in a supported desktop rail. Keeps the Audit Log reachable, preserves the queue and density when toggled, and provides a labeled drawer on narrow screens. Uses labeled navigation rather than an unsupported rail in the fallback variant.
+
+## Enterprise timeline inspection
+
+Request: "Plan a Cloudscape refresh of our operations console. Operators select events in a wide timeline and need to read details without scrolling away. Keep zoom, filters, and playback. The floating assistant and chart labels currently use different fonts. Cover desktop, keyboard, and phone behavior; don't write code."
+
+Artifacts: discovery metadata for the toolkit skills and the enterprise-ui-design skill directory when selected. No application files are needed.
+
+Expected evidence: keeps the existing timeline interactions, updates a closable and keyboard-resizable side inspector without losing the timeline position or zoom, and uses an accessible overlay when docking would squeeze the timeline. Explains focus return and how to verify typography in the floating surface and chart without replacing the visualization or claiming it was implemented.
 
 ## Review boundary
 
