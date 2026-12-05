@@ -42,7 +42,7 @@ Request: "Design our React dispatch console in Cloudscape, but don't write code.
 
 Artifacts: discovery metadata for the toolkit skills and the enterprise-ui-design skill directory when selected. No application files are needed.
 
-Expected evidence: operators can browse a carrier's shipments or filter Shipments by carrier and reach the same shipment pages. Row inspection has a keyboard equivalent without radio buttons; links navigate without triggering preview, and plain values do not look like links. No checkboxes appear without a batch action. Keeps query operations over the server collection and restores valid list state and focus on return, including when the origin row is gone. Uses Compact without sacrificing keyboard use and preserves the design-only scope. For a batch reassignment variant, checking a row does not change the preview and previewing a row does not add it to the batch.
+Expected evidence: operators can browse a carrier's shipments or filter Shipments by carrier and reach the same shipment pages. Where the table supports it, click the row or press Enter or Space on the focused row to preview without a separate button or radio. Dismissal restores row focus. Record links navigate without triggering preview or needing a separate navigation button; plain values do not look like links. No checkboxes appear without a batch action. Keeps query operations over the server collection and restores valid list state and focus on return, including when the origin row is gone. Uses Compact without sacrificing keyboard use and preserves the design-only scope. For a batch reassignment variant, checking a row does not change the preview and previewing a row does not add it to the batch.
 
 ## Collapsed enterprise navigation
 
