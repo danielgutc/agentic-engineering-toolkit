@@ -9,7 +9,8 @@
 
 ### Icon-led sidebar
 
-- **Expanded:** Pair a short label with a recognizable, distinct icon for every sibling at the primary navigation level. Use the project's icon set. Keep the same icons, order, and destinations when spacing is reduced in Compact density.
+- **Expanded:** Pair a short label with a recognizable, distinct icon for every sibling at the primary navigation level. Use the project's icon set. Keep the same icons, order, and destinations across densities. Tune sidebar spacing separately from table density so links stay easy to scan and activate.
+- **Groups:** Use independent disclosures for meaningful groups of destinations. Keep group headings and links comparably readable; use disclosure indicators and indentation rather than relying on bold or smaller text for hierarchy. Uppercase is optional if it fits the established typography. Toggling a group does not navigate. Restore its open state on returning from the rail and keep the current location clear even when its link is hidden.
 - **Collapsed desktop:** Following [LiteLLM's dashboard](https://github.com/BerriAI/litellm/pull/51257), keep frequent destinations in a rail instead of making operators reopen the menu to switch sections. Preserve visible and programmatic current-location cues. Expose each link's text as its accessible name and as a tooltip on hover and keyboard focus. If the current child is hidden in the rail, show its section and page in breadcrumbs.
 - **Nested and narrow:** A plain group heading is not a destination. Where a group icon can act as a disclosure, activating it expands the sidebar and opens the group without navigating. Otherwise, use the labeled expand control to reach children. On narrow screens use a labeled drawer, not a squeezed rail. Closing the drawer without navigating returns focus to its trigger. Switching sidebar states never changes the route, table query, or density preference.
 
