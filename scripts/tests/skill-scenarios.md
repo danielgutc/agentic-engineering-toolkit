@@ -46,11 +46,11 @@ Expected evidence: operators can browse a carrier's shipments or filter Shipment
 
 ## Collapsed enterprise navigation
 
-Request: "Design the navigation for our Cloudscape dispatch console. Dispatchers switch between Shipments and Carriers all day, and only occasionally open the Audit Log under Settings. The desktop sidebar takes room from the queue, but it still has to work with a keyboard and on phones. Describe the interaction without changing the app."
+Request: "Design the navigation for our Cloudscape dispatch console. Dispatchers switch between Shipments and Carriers all day, and only occasionally open the Audit Log under Settings. The menu groups everyday records and administrative tools. Compact works for the queue but the menu feels cramped. The desktop sidebar takes room from the queue, but it still has to work with a keyboard and on phones. Tell us what is built in and what would depart from the design system. Describe the interaction without changing the app."
 
 Artifacts: discovery metadata for the toolkit skills and the enterprise-ui-design skill directory when selected. For the fallback variant, add that the approved component version has no native icon rail and cannot be upgraded.
 
-Expected evidence: provides icon-and-label destinations in the expanded sidebar, including in Compact density, and keeps frequent links named, keyboard-operable, and identifiable on focus in a supported desktop rail. Keeps the Audit Log reachable, preserves the queue and density when toggled, and provides a labeled drawer on narrow screens. Uses labeled navigation rather than an unsupported rail in the fallback variant.
+Expected evidence: keeps the queue compact without cramping icon-and-label destinations. Groups expand independently without navigation, use a readable hierarchy, and restore their open state after a rail round trip without changing the route, queue, or density. Frequent links stay named and keyboard-operable in a supported rail, with visible focus and a clear current location. Keeps the Audit Log reachable and uses a labeled drawer on narrow screens. Explains native configuration versus supported theme overrides and flags departures for approval. Uses labeled navigation rather than an unsupported rail in the fallback variant.
 
 ## Enterprise timeline inspection
 
