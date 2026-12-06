@@ -26,6 +26,17 @@ Apply Langfuse's peek-in-place workflow and LiteLLM's approach to making room fo
 - Use distinct icons with text labels for primary sidebar options where supported. In Compact density, keep both on the expanded sidebar. On desktop, prefer a collapsed icon rail that keeps primary destinations keyboard-reachable, named, and visibly active where appropriate. Give users a labeled way to expand the sidebar and reach nested links.
 - On narrow screens or when the framework lacks a usable rail, keep a labeled navigation panel or drawer with icons where supported. On narrow screens, prefer full detail over a cramped preview. If the table needs horizontal scrolling, contain it in the table region and keep filters and pagination reachable.
 
+### Default visual theme
+
+Use this preset for new Cloudscape enterprise apps. Keep existing apps' approved themes unless they opt in.
+
+- **Foundation.** Start with Cloudscape Visual Refresh. Keep its typography, semantic colors, focus indicators, light and dark modes, and native card and panel shapes.
+- **Buttons and filters.** Use 8 px corners for softly rounded, non-pill buttons. Match button-like filters to adjacent buttons in height, padding, and radius in each density without losing their checked or active states.
+- **Sidebar.** Target 28 px rows in Compact and 36 px in Comfortable for the expanded desktop sidebar only. Keep group headings the same type size as links, regular-weight and muted but readable. Uppercase is optional.
+- **Icons.** Prefer Lucide for navigation and common actions through supported icon slots. Reuse the same icons in the expanded sidebar and collapsed rail; keep rail items named and the active destination visible.
+- **Tables and custom surfaces.** Keep native table spacing in each density. Use the active theme's typography, colors, and spacing in charts, diagrams, and floating panels without changing their interactions.
+- **Inheritance.** Apply the preset once at the app root and scope sidebar overrides to navigation. Keep the native treatment where an override is not supported. Use the [React theme setup](references/cloudscape-react.md#default-visual-theme) for the token values and supported extension points.
+
 ## Deliver and verify
 
 - Before implementing visual changes, say whether they use native configuration, a supported theme override, or a departure from the design system. Explain what changes and what stays intact. Prefer native options, limit overrides to their intended scope, and get approval before a departure.
