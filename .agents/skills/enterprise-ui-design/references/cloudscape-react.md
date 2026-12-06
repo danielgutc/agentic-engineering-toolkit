@@ -9,6 +9,50 @@ Reuse the application's approved package versions, router, data fetching, and pr
 | Preview and detail | Use [`SplitPanel`](https://cloudscape.design/components/split-panel/) in the layout for in-context inspection. Use `ContentLayout`, `Header`, and `KeyValuePairs` on the detail route. Use [Tabs](https://cloudscape.design/components/tabs/) for peer panels of the same record. Give icon controls and split panel controls accessible names. |
 | Appearance | Set the saved workspace density with [`applyDensity`](https://cloudscape.design/get-started/for-developers/global-styles/) from `@cloudscape-design/global-styles`. Use [supported theming](https://cloudscape.design/foundation/visual-foundation/theming/) and tokens rather than styling internal component markup or generated classes. |
 
+## Default visual theme
+
+For new Cloudscape apps, keep the preset in one app-owned theme module. This browser setup applies it once before rendering. If the app already generates its theme at build time or cannot use inline styles, use its build-time theming path instead of relaxing its content security policy.
+
+```ts
+import '@cloudscape-design/global-styles/index.css';
+import { applyTheme } from '@cloudscape-design/components/theming';
+import { colorTextBodySecondary, fontSizeBodyM, fontWeightNormal } from '@cloudscape-design/design-tokens';
+import { applyDensity, applyMode, Density, Mode, setThemeClass, Theme } from '@cloudscape-design/global-styles';
+
+setThemeClass(Theme.VisualRefresh);
+
+applyTheme({
+  baseThemeId: 'visual-refresh',
+  theme: { tokens: { borderRadiusButton: '8px' } },
+});
+
+applyTheme({
+  baseThemeId: 'visual-refresh',
+  selector: '.enterprise-sidebar',
+  theme: {
+    tokens: {
+      sizeSideNavigationItemHeight: { compact: '28px', comfortable: '36px' },
+      fontSizeExpandableHeading: fontSizeBodyM,
+      fontWeightHeadingS: fontWeightNormal,
+      colorTextExpandableSectionDefault: colorTextBodySecondary,
+    },
+  },
+});
+
+export function applyAppearance(mode: Mode, density: Density, sidebar?: HTMLElement | null) {
+  applyMode(mode);
+  applyDensity(density);
+  if (sidebar) {
+    applyMode(mode, sidebar);
+    applyDensity(density, sidebar);
+  }
+}
+```
+
+- Put `.enterprise-sidebar` on the app-owned wrapper of the expanded desktop `SideNavigation`. Apply the saved preferences at startup, when they change, and when the scoped wrapper mounts; start at `Density.Comfortable` when no density is saved. Copy only overrides supported by the installed version.
+- In navigation items' `icon` slots, wrap `lucide-react` SVGs in Cloudscape [`Icon`](https://cloudscape.design/components/icon/) so Cloudscape handles sizing (for example, `icon: <Icon svg={<Layers />} />`). Where supported, wrap the app in [`IconProvider`](https://cloudscape.design/get-started/dev-guides/flexible-iconography/) with a shared `icons` map (for example, `search: <Search aria-hidden="true" />`). For state-dependent icons use a supported `componentIcons` slot that preserves every state, or keep the native icon. The control or link supplies the accessible name.
+- Use active design tokens for custom components. For button-like filters, start with `borderRadiusButton`, `spaceButtonHorizontal`, and `spaceButtonVertical`; compare their height and interactive states with a standard button in both densities. Verify the scoped rows and headings in both color modes and check that table spacing and other heading styles are unchanged.
+
 ## Collapsible navigation
 
 - Use native `SideNavigation` `section` items for group disclosure without navigation. If switching to a rail replaces those items, remember expansion by stable group ID from `onChange` and restore it with `defaultExpanded` when sections remount. Use the same destinations in both views and keep group expansion separate from shell collapse and density preferences.
