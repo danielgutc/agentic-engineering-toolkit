@@ -82,6 +82,8 @@ Skill entrypoints stay focused. Conditional detail, such as strategic versus tac
 
 Use `$enterprise-ui-design` for table-first consoles with collapsible icon-led navigation and multiple paths through related records. Preview from the row, navigate through record links rather than extra buttons, and reserve checkboxes for batch actions. Where the workflow needs a workspace shell, use an explicit context picker, independently resizable navigation and detail panels, and narrow-screen overlays instead of forced splits. Keep long sidebars in one scroll area and add secondary location text to distinguish similar destinations. Apply the default visual preset at the root of new Cloudscape apps; existing apps opt in. The skill adapts to the approved stack without requiring a migration.
 
+Example screenshots are optional. Inspect the rendered interface during a representative task unless the change is small and localized or the user waives inspection. Each product owns its approved visual regression baselines.
+
 Skills scale their work to the question. Repository assessment can return a focused impact analysis, architecture decisions can use qualitative priorities, and product discovery preserves a chosen direction while examining its assumptions.
 
 An implementation workspace is an approved unit's owned build, test, documentation, toolchain, and generated-output boundary. It can contain several language projects or packages. Repositories may have one workspace or several independent sibling workspaces, including non-code units such as customized images or database schemas. The workspace skill does not create architecture boundaries; technology-specific skills, such as `dotnet-project-structure`, refine the structure inside an already known workspace.
