@@ -10,7 +10,7 @@
 ### Icon-led sidebar
 
 - **Expanded:** Pair a short label with a recognizable, distinct icon for every sibling at the primary navigation level. Use the project's icon set. Keep the same icons, order, and destinations across densities. Tune sidebar spacing separately from table density so links stay easy to scan and activate.
-- **Groups:** Use independent disclosures for meaningful groups of destinations. Keep group headings and links comparably readable; use disclosure indicators and indentation rather than relying on bold or smaller text for hierarchy. Uppercase is optional if it fits the established typography. Toggling a group does not navigate. Restore its open state on returning from the rail and keep the current location clear even when its link is hidden.
+- **Groups:** Follow the [workspace navigation defaults](../SKILL.md#workspace-navigation-and-panels) for disclosure labels and current-destination treatment. When the current link is hidden, keep its location clear in the rail or page context.
 - **Collapsed desktop:** Following [LiteLLM's dashboard](https://github.com/BerriAI/litellm/pull/51257), keep frequent destinations in a rail instead of making operators reopen the menu to switch sections. Preserve visible and programmatic current-location cues. Expose each link's text as its accessible name and as a tooltip on hover and keyboard focus. If the current child is hidden in the rail, show its section and page in breadcrumbs.
 - **Nested and narrow:** A plain group heading is not a destination. Where a group icon can act as a disclosure, activating it expands the sidebar and opens the group without navigating. Otherwise, use the labeled expand control to reach children. On narrow screens use a labeled drawer, not a squeezed rail. Closing the drawer without navigating returns focus to its trigger. Switching sidebar states never changes the route, table query, or density preference.
 
@@ -31,7 +31,7 @@
 ## Contextual inspectors
 
 - Use a [secondary panel](https://cloudscape.design/patterns/general/secondary-panels/) beside the primary surface when a selected chart point, timeline event, or diagram element needs immediate detail. Update the right-hand inspector in place on selection, preserving the main surface's scroll, zoom, and selection context. Avoid stacking multiple inspection panels in the same workspace view.
-- Give a docked inspector a labeled close control and a keyboard-operable resize handle or width control. Enable resizing by default and bound it so the work surface stays usable. At narrow widths, show the same details in an accessible overlay. Keep focus on the activating control for nonmodal updates unless the user enters the inspector; on dismissal, return focus to that control or a meaningful fallback.
+- Follow the [workspace panel defaults](../SKILL.md#workspace-navigation-and-panels) for resizing, remembered widths, and narrow layouts. Give the inspector a labeled close control. Keep focus on the activating control for nonmodal updates unless the user enters the inspector; on dismissal, return focus to that control or a meaningful fallback.
 
 ## Worked example: Case queue
 
