@@ -80,7 +80,7 @@ Skills are independent capabilities rather than agent personas. A skill may be u
 
 Skill entrypoints stay focused. Conditional detail, such as strategic versus tactical domain-driven design, is loaded from references only when the task needs it.
 
-Use `$enterprise-ui-design` for Cloudscape-based, table-first consoles with readable, collapsible icon-led navigation and multiple paths through related records. Preview from the row, navigate through record links rather than extra buttons, and reserve checkboxes for batch actions. Show details without losing context and restyle custom surfaces without losing behavior. Apply the default visual preset at the root of new Cloudscape apps for consistent button corners, iconography, and sidebar spacing; existing apps opt in. The skill adapts to the existing stack and distinguishes supported customization from changes that depart from its design system.
+Use `$enterprise-ui-design` for table-first consoles with collapsible icon-led navigation and multiple paths through related records. Preview from the row, navigate through record links rather than extra buttons, and reserve checkboxes for batch actions. Where the workflow needs a workspace shell, use an explicit context picker, independently resizable navigation and detail panels, and narrow-screen overlays instead of forced splits. Apply the default visual preset at the root of new Cloudscape apps; existing apps opt in. The skill adapts to the approved stack without requiring a migration.
 
 Skills scale their work to the question. Repository assessment can return a focused impact analysis, architecture decisions can use qualitative priorities, and product discovery preserves a chosen direction while examining its assumptions.
 
