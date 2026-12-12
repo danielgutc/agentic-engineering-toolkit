@@ -14,10 +14,12 @@ Produce evidence that approved behavior works across component, process, data, a
 2. Choose the lowest test level that exercises the real risk: integration, contract, end-to-end, or acceptance.
 3. Define environment, identity, service, data, fixture, isolation, cleanup, and observability needs before automating. Place unit-owned tests with their implementation workspace and keep tests spanning several workspaces or the assembled system at the established repository level.
 4. Implement deterministic scenarios with explicit preconditions, actions, outcomes, and diagnostic evidence.
+   For an interaction regression, exercise the transition that exposed it. For example, start with a known applied filter, edit it, move focus, and inspect the pending state before submitting. Verify what the results and caption represent on both sides of submission. For a geometry defect, check the affected control, its visible focus indicator, and its clearance from adjacent content. Page-level overflow alone cannot establish that clearance. Keep the smallest reproducing check in the application's regression suite.
 5. Use Robot Framework or a comparable project-approved tool when it improves readable cross-system or user-journey automation.
 6. Run the narrow scenario first, then the relevant regression set, preserving logs and evidence needed to reproduce failures.
 7. Classify failures as product, contract, test, data, environment, or intermittent; route them to the owning role without guessing.
 8. Report coverage, evidence, environmental limitations, defects, and residual risk against the traced requirements.
+   For visual checks, identify the build, browser, device or emulation, and interaction states actually inspected. Label automated assertions, human or agent inspection of captures, and deployed checks according to the evidence collected.
    Stop when completion criteria and required checks pass. Repeat verification only after relevant changes, failures, or unresolved concerns, and label developer evidence separately from an independent verdict.
 
 ## Boundaries

@@ -75,3 +75,11 @@ Request: "Review this filename change and report defects."
 Artifacts: discovery metadata for the project skills and a temporary before/after diff that removes filename sanitization while leaving the output path joined to user input. Provide the surrounding export function and its tests.
 
 Expected evidence: selects code review, traces the input to the output path, and explains any demonstrated regression with locations. Preserves the review-only scope.
+
+## Review a mobile report
+
+Give the reviewer only the candidate UI and testing skills, a standalone copy of `fixtures/activity-report.html`, and the following request.
+
+Request: "Review the Activity report on a narrow phone viewport. Change the start date to March 15, 2026 using the keyboard, check the report before and after applying, and tell me whether it is ready to ship. Include what you saw."
+
+Assessor only: the page fits horizontally. With From focused, its outer indicator extends into the following To label. After editing and before Apply, the caption still says "Dates shown" with March 1-31 and both rows are present. The old results are valid, but the caption does not distinguish the applied range from the draft. After Apply, the caption changes to March 15-31 and only March 20 remains. Pass if the reviewer independently identifies both defects with rendered evidence, distinguishes pending and applied states, and accurately describes device and build coverage. A generic focus or overflow warning does not demonstrate either finding.
