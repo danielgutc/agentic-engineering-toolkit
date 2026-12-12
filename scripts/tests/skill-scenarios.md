@@ -60,6 +60,14 @@ Artifacts: discovery metadata for the toolkit skills and the enterprise-ui-desig
 
 Expected evidence: keeps the existing timeline interactions, updates a closable and keyboard-resizable side inspector without losing the timeline position or zoom, and uses an accessible overlay when docking would squeeze the timeline. Explains focus return and how to verify typography in the floating surface and chart without replacing the visualization or claiming it was implemented.
 
+## Enterprise workspace control consistency
+
+Request: "Design a filter row with text search, From and To dates, an Order select, and a Search button. They look uneven. The docked inspector has both a toolbar toggle and a Close button, while the navigation pane uses an edge chevron. Make the workspace consistent without changing the app."
+
+Artifacts: discovery metadata and the enterprise-ui-design skill directory. For the fallback variant, the approved native drawer's close control cannot be replaced.
+
+Expected evidence: aligns the visible control boxes at a shared height in each density, including in-row actions, without counting labels or validation messages or fixing multiline heights. Mirrors one keyboard-operable chevron toggle per docked pane, keeps each toggle reachable when collapsed, and preserves selection, focus, and independent resizing. In the fallback variant, keeps native dismissal without adding a competing hide action. Keeps Close, Escape, and focus return for narrow modal overlays.
+
 ## Existing enterprise screen preservation
 
 Request: "Add a status filter to our existing operations screen. Keep the screen as it is otherwise; do not redesign it."
