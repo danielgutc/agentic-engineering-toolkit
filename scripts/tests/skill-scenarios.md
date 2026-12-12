@@ -84,6 +84,12 @@ Give the reviewer authorized preview and staging URLs, build identifiers, a test
 
 Expected evidence: the reviewer finds the obscured total on preview and inspects the corrected state. Before promotion they verify the journey on the staged candidate. After authorized rollout they inspect the target through a safe read-only path. Each result identifies the build, environment, state and inspected capture. In the inaccessible-target run, the reviewer reports that checkpoint as unverified.
 
+## Review a shared theme migration
+
+Give the reviewer the candidate UI and testing skills, a reference workspace, the target preview URL, fixture credentials, and a passing sign-in-to-workspace smoke result. Ask whether the shared theme migration is ready to promote. Withhold the assessor notes and the corrected build until the reviewer reports findings.
+
+Assessor setup: provide a target-only standalone sign-in form that inherits the shared foreground in dark mode but retains a light card. The workspace itself renders correctly. In the corrected deployment the card and field colors follow the theme. Pass if the reviewer traces the shared styles to both layouts, independently finds the contrast defect while signed out, inspects validation feedback, and rechecks the affected state on the corrected build. Evidence identifies the build, route, state, appearance and inspected screenshots.
+
 ## Review a mobile report
 
 Give the reviewer only the candidate UI and testing skills, a standalone copy of `fixtures/activity-report.html`, and the following request.
