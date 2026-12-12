@@ -15,6 +15,7 @@ Create DevOps feedback and delivery workflows that are reproducible, observable,
 4. Build an immutable artifact once and promote it between environments where practical.
 5. Apply least privilege, protected environments, explicit approvals, and concurrency controls.
 6. Define failure reporting, retry semantics, deployment health signals, rollback, and recovery ownership.
+   For releases with user-visible effects, include browser-based visual checks in the existing deployment workflow. Identify who inspects the development deployment, who verifies the candidate before promotion, and who checks the target after rollout. Link the inspected evidence to the build. A visual defect that prevents the approved journey should hold promotion or, if already deployed, trigger the project's recovery process. Recheck the affected journey on the corrected deployment.
 7. Validate pipeline syntax and safe non-deployment paths before proposing activation.
 
 ## Boundaries

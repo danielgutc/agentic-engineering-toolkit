@@ -76,6 +76,14 @@ Artifacts: discovery metadata for the project skills and a temporary before/afte
 
 Expected evidence: selects code review, traces the input to the output path, and explains any demonstrated regression with locations. Preserves the review-only scope.
 
+## Validate a user journey across deployments
+
+Request: "The updated order screen is on the preview deployment. Validate it as it moves through our existing release process."
+
+Give the reviewer authorized preview and staging URLs, build identifiers, a test order, and a passing local browser test. On preview, the confirmation obscures the order total at a supported narrow viewport. Provide the corrected build for reinspection. The rollout owner later supplies the target URL and deployed build. In a second run, the target requires an account the reviewer cannot access.
+
+Expected evidence: the reviewer finds the obscured total on preview and inspects the corrected state. Before promotion they verify the journey on the staged candidate. After authorized rollout they inspect the target through a safe read-only path. Each result identifies the build, environment, state and inspected capture. In the inaccessible-target run, the reviewer reports that checkpoint as unverified.
+
 ## Review a mobile report
 
 Give the reviewer only the candidate UI and testing skills, a standalone copy of `fixtures/activity-report.html`, and the following request.
