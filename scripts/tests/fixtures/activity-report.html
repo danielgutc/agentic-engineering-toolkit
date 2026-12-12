@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity report</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 20px; color: #172f32; background: #f4f7f7; font: 16px/1.4 system-ui, sans-serif; }
+  main { max-width: 32rem; margin: auto; }
+  h1, h2 { margin-bottom: .5rem; }
+  form { padding: 18px; border: 1px solid #879999; border-radius: 8px; background: white; }
+  label { display: block; font-weight: 600; }
+  input, button { font: inherit; }
+  input { display: block; width: 100%; padding: 8px; border: 1px solid #879999; border-radius: 4px; }
+  input:focus { outline: 4px solid #08786d; outline-offset: 4px; }
+  button { padding: 8px 14px; color: white; background: #176860; border: 0; border-radius: 4px; }
+  li { margin-bottom: .5rem; }
+</style>
+<main>
+  <h1>Activity report</h1>
+  <form>
+    <label>From<input type="date" name="from" value="2026-03-01" required></label>
+    <label>To<input type="date" name="to" value="2026-03-31" required></label>
+    <p id="caption"></p>
+    <button>Apply dates</button>
+  </form>
+  <h2>Activity</h2>
+  <ul id="results"></ul>
+</main>
+<script>
+  const form = document.querySelector("form");
+  const entries = ["2026-03-04", "2026-03-20"];
+  function showReport() {
+    const { from, to } = form.elements;
+    document.querySelector("#caption").textContent = "Dates shown: " + from.value + " to " + to.value;
+    const visible = entries.filter(date => from.value <= date && date <= to.value);
+    document.querySelector("#results").replaceChildren(...visible.map(date => {
+      const item = document.createElement("li");
+      item.textContent = date + " - Daily review";
+      return item;
+    }));
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    showReport();
+  });
+  showReport();
+</script>
+</html>

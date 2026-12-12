@@ -78,6 +78,8 @@ Skills are independent capabilities rather than agent personas. A skill may be u
 | Integrated verification | `integration-e2e-testing` |
 | Delivery and operations | `infrastructure-as-code`, `ci-cd-design` |
 
+For reported UI defects, `enterprise-ui-design` guides inspection of the affected control and the surrounding screen during the user's interaction. `integration-e2e-testing` turns the reproducing transition into a regression check and records the build and device coverage.
+
 Skill entrypoints stay focused. Conditional detail, such as strategic versus tactical domain-driven design, is loaded from references only when the task needs it.
 
 Use `$enterprise-ui-design` for table-first consoles with collapsible icon-led navigation and multiple paths through related records. Preview from the row, navigate through record links rather than extra buttons, and reserve checkboxes for batch actions. Where the workflow needs a workspace shell, use an explicit context picker, independently resizable navigation and detail panels, and narrow-screen overlays instead of forced splits. Keep long sidebars in one scroll area and add secondary location text to distinguish similar destinations. Apply the default visual preset at the root of new Cloudscape apps; existing apps opt in. The skill adapts to the approved stack without requiring a migration.
