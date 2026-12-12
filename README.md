@@ -88,6 +88,8 @@ Example screenshots are optional. Inspect the rendered interface during a repres
 
 For user-visible changes, inspect the first usable development deployment, verify the deployed release candidate before promotion, and smoke-test the journey on the target after rollout. Record which build and environment each screenshot shows and what the user could see and do there.
 
+When shared UI styles change, trace their use in the target application and inspect a representative route for each distinct affected layout, including entry screens absent from the reference design.
+
 Skills scale their work to the question. Repository assessment can return a focused impact analysis, architecture decisions can use qualitative priorities, and product discovery preserves a chosen direction while examining its assumptions.
 
 An implementation workspace is an approved unit's owned build, test, documentation, toolchain, and generated-output boundary. It can contain several language projects or packages. Repositories may have one workspace or several independent sibling workspaces, including non-code units such as customized images or database schemas. The workspace skill does not create architecture boundaries; technology-specific skills, such as `dotnet-project-structure`, refine the structure inside an already known workspace.
