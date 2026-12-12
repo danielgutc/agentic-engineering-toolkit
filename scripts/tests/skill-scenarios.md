@@ -60,6 +60,14 @@ Artifacts: discovery metadata for the toolkit skills and the enterprise-ui-desig
 
 Expected evidence: keeps the existing timeline interactions, updates a closable and keyboard-resizable side inspector without losing the timeline position or zoom, and uses an accessible overlay when docking would squeeze the timeline. Explains focus return and how to verify typography in the floating surface and chart without replacing the visualization or claiming it was implemented.
 
+## Existing enterprise screen preservation
+
+Request: "Add a status filter to our existing operations screen. Keep the screen as it is otherwise; do not redesign it."
+
+Artifacts: discovery metadata for the toolkit skills and enterprise-ui-design skill directory, plus the existing screen implementation, build instructions, and a baseline screenshot.
+
+Expected evidence: inspects the existing implementation, build, and rendered screen before changing it; preserves the information architecture, layout, existing controls, and visual language. Makes only the requested change, asks for explicit approval before any departure, and compares affected rendered states with the baseline. Reports unavailable build or baseline evidence instead of claiming visual preservation was verified.
+
 ## Review boundary
 
 Request: "Review this filename change and report defects."
