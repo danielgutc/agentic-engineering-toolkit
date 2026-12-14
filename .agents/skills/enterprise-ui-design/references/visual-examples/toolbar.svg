@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" role="img" aria-labelledby="title desc">
+  <title id="title">Filter layout comparison</title>
+  <desc id="desc">Left: fields touch and Apply sits above inputs. Right: fields have gaps, Apply aligns with inputs and the table is separated.</desc>
+  <defs>
+    <g id="search"><text y="-9">Search</text><rect width="180" height="36" rx="5" fill="white" stroke="#67798b"/></g>
+    <g id="date"><text y="-9">Due before</text><rect width="126" height="36" rx="5" fill="white" stroke="#67798b"/></g>
+    <g id="apply"><rect width="78" height="36" rx="5" fill="#125da6"/><text x="39" y="23" fill="white" text-anchor="middle">Apply</text></g>
+    <g id="results"><rect width="408" height="34" fill="#e6edf4"/><text x="10" y="22">Order</text><text x="196" y="22">Customer</text><text x="340" y="22">Status</text><text x="10" y="56">1042</text><text x="196" y="56">North</text><text x="340" y="56">Held</text></g>
+  </defs>
+  <rect width="920" height="220" fill="white"/><path d="M460 16V204" stroke="#cad4dd"/>
+  <g font-family="sans-serif" font-size="14" fill="#172b40">
+    <g transform="translate(24 0)">
+      <text y="30" font-size="17" font-weight="bold">Avoid: collapsed groups</text>
+      <use href="#search" y="84"/><use href="#date" x="180" y="84"/><use href="#apply" x="306" y="60"/><use href="#results" y="120"/>
+    </g>
+    <g transform="translate(484 0)">
+      <text y="30" font-size="17" font-weight="bold">Prefer: aligned controls and distinct results</text>
+      <use href="#search" y="84"/><use href="#date" x="192" y="84"/><use href="#apply" x="330" y="84"/><use href="#results" y="140"/>
+    </g>
+  </g>
+</svg>
