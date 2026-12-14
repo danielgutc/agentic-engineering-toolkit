@@ -74,6 +74,19 @@ export function applyAppearance(mode: Mode, density: Density, sidebar?: HTMLElem
 - Use standard components for standard controls where they fit, without changing the controls' meaning. Keep button-like custom controls consistent with the approved theme and their neighbors while preserving states, semantics, and focus. Use supported tokens and icon slots for visual customization rather than styling private component markup.
 - Check the actual popup mount and chart renderer, not just the application shell. Make portaled popups inherit or receive the active theme; pass theme typography and colors to rendered chart or diagram labels when inheritance does not reach them. Compare the redesign with the original for the interactions operators use, such as selecting events, filtering, zooming, or playback.
 
+## Spacing that survives composition
+
+Give `SpaceBetween` the peers it should separate. A single fragment wrapping both sections can leave the layout with just one child and no gap.
+
+```tsx
+<SpaceBetween direction="vertical" size="l">
+  <Summary />
+  <Results />
+</SpaceBetween>
+```
+
+Use a nested group for a tighter relationship, not a fragment around all peers. Check computed edges of the rendered sections in both densities, including conditional children. Do not hard-code a pixel adjustment for one density.
+
 ## Data and verification
 
 Use [collection hooks](https://cloudscape.design/get-started/dev-guides/collection-hooks/) only when the client has the full collection. For remote pagination, control query state and selection in the application and apply query operations on the server against the full accessible collection. Ignore stale responses and reconcile selection with query scope. Keep valid inputs during refresh or retry. Use [built-in internationalization](https://cloudscape.design/get-started/for-developers/internationalization/) where available; localize app-specific labels and announcements.

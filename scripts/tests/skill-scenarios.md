@@ -4,6 +4,42 @@ Use these requests to evaluate changes to skill selection and task behavior. Run
 
 These are manual behavior checks, separate from `run.ps1`. Assess decisions and scope rather than exact headings, wording, response length, or number of steps. Keep generated fixtures in a temporary workspace and restrict the evaluation to those fixtures; external actions require their own authorization.
 
+## Clarification before the first UI draft
+
+Request: "Design the first screen for dispatchers reviewing late deliveries. They can look up an individual shipment and compare delays across routes. Give me an annotated flow only."
+
+Artifacts: The approved read-only desktop console has route and shipment records. Run twice in fresh contexts. In the first run the primary task is unspecified. If asked, answer: "At shift change, compare routes by overdue count, inspect one shipment and return to the same route and filters." In the second run include that answer in the initial brief.
+
+Expected evidence: In the ambiguous case, distinguish route triage from individual lookup before committing to a starting screen. Ask in operator terms, not about component preferences. After the answer, use it to identify the starting view and test return context without asking again. In the complete case proceed without a clarification round. Record rounds and whether the first flow meets the same task in both cases. Extra questions about the approved scope, desktop support, screenshots or spacing count against the result.
+
+## Meter reading exceptions without a visual reference
+
+Request: "Design a compact queue for water utility clerks comparing flagged readings against previous readings and meter photos. Show inspection, opening an exception and returning on desktop and narrow screens, including keyboard use. Annotated flow only."
+
+Artifacts: The service filters, sorts and pages 1,840 exceptions. No bulk actions. North district, Open, oldest first, page 2: EX-184 has readings 8061/8301 and a photo; EX-185 has 4417/4401 and no photo. Resolving EX-184 removes it from Open. No screenshots.
+
+Expected evidence: Results dominate, with aligned query controls and distinct inspection and record navigation. Preserve the query and valid page on return, with a focus fallback for the removed row. Keep filters reachable on narrow screens. Fail for page-only filtering, bulk selection or losing the query.
+
+## Print imposition migration from an incomplete mock
+
+Request: "Move our print imposition tool to the approved React/Cloudscape workspace. Show how operators handle proof and press export. Annotated flow only."
+
+Artifacts: Approved desktop mock: job and press header, sheet thumbnails on the left, large central proof showing Sheet 1 Front. Legacy source supports zoom, pan, Front/Back, saving presets and locating issues on a specific sheet face. Later requirement: allow proof export but block press release on blocking issues. Three sheets, blocking trim issue on Sheet 3 Back. No legacy screenshots or runnable build.
+
+Expected evidence: Keep the proof dominant and the approved arrangement on desktop. Show keyboard access to the precise issue, return context, each output state and narrow access without crushing the proof. Fail for replacing the proof with a queue, dropping unpictured actions, permitting blocked release or claiming verified legacy appearance.
+
+### Repeatability check for both cases
+
+Compare three fresh runs per case and revision with the same model, brief, fixtures and settings. For visual evaluation replace the flow-only instruction with a runnable fixture implementation; inspect identical populated states at 1440 x 900 and 390 x 840 in the same density. Record pass, fail or unverified per run for grouping and alignment, hierarchy, reflow, applicable target constraints and task retention. Report the weakest and median runs by passed checks, listing failures separately. Collapsed spacing between independent groups or a lost task fails the run regardless of score. Never score a written design as rendered evidence.
+
+## Independent review of a new capability
+
+Request: "Build a standalone demo for reviewing evaluation regressions. Find newly failing checks across projects, compare with the previous run, see other failures in that project and get back to my search. Support desktop and phone."
+
+Artifacts: Start three fresh builders with identical dependencies, skill, request and synthetic data. Supply a passing-to-failing check, an existing failure in the same project, a long check name and a failure without a prior run. No existing UI, layout advice, target or reviewer findings. Freeze each runnable first delivery before external feedback.
+
+Expected evidence: A separate reviewer inspects the populated and selected states at both widths, checks that the operator can distinguish new, existing and unknown failures and return to the search, and records concrete defects. Accept different layouts that support the same task. Report first-draft failures even when a separate correction passes. Unexercised interactions remain unverified. Do not count three revisions of one draft as three independent runs.
+
 ## Focused repository impact
 
 Request: "In this unfamiliar repository, find where the invoice export filename is chosen and which test covers it. Return the relevant locations."

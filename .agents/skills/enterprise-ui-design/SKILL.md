@@ -1,6 +1,6 @@
 ---
 name: enterprise-ui-design
-description: Design or build compact, table-first enterprise web interfaces such as admin consoles, back-office tools, and record queues. Use for workspace sidebars, hierarchical navigation, filterable collections, or drill-down across related domain records. Not for marketing pages or product discovery.
+description: Design, build, refine or migrate enterprise web interfaces including admin consoles, record queues and analytical workspaces. Use for navigation, collections, drill-down, visual consistency, reproducing prototypes and preserving workflows across design systems. Not for marketing pages or product discovery.
 ---
 
 # Enterprise UI Design
@@ -9,9 +9,37 @@ Help operators find a record, inspect it, follow a relationship, and resume work
 
 Apply Langfuse's peek-in-place workflow and LiteLLM's approach to making room for the work without hiding primary navigation. Borrow these behaviors, not their dependencies or pixel values.
 
+## Clarify before the first draft
+
+Read the brief, prior answers, approved requirements and relevant project examples first. Ask only if plausible answers would change the main workflow, information hierarchy, required behavior or acceptance check. If those are clear, proceed. Use the design system for routine choices such as spacing and control style.
+
+**Before choosing the starting screen, check for competing jobs.** If the brief lists multiple tasks but does not establish which should lead, and the choice changes the primary view, ask which task the operator starts with and wait before drafting that view. Putting both tasks on a screen still gives one priority. Do not silently decide by list order or defer the question until review. If the user delegates that choice, state the assumption and proceed.
+
+- Start with the highest-impact unknown: who is doing what, and what decision must they make? If needed, ask what they must see together, how they reach related records, or what must survive the return. A concrete example of the hardest case often settles several decisions.
+- Ask about a reference's authority, a missing capability, data volume or device constraints only when they materially change the draft. Ask in task terms: "Do reviewers compare several records in succession, or finish one before opening the next?" Explain the consequence and recommend a default when justified. Don't ask users to choose a drawer or a page.
+- Prefer one short round, usually one question and at most three independent questions. When working through a coordinator, return blocking questions for clarification rather than a completed design. Keep agreed answers in the existing brief or handoff as observable checks. Don't repeat settled questions, invent permissions or bypass required approvals.
+
+## Decide what may change
+
+Infer the mode per affected surface. Combine modes without making users choose terminology.
+
+- **Create** from the operator's task when no design exists. **Extend** by fitting new capabilities into the closest established pattern. **Refine** a defect without rearranging unrelated work.
+- **Redesign** permits rethinking presentation, not dropping tasks. **Migrate** transfers capabilities across frameworks. **Reproduce** treats approved composition, hierarchy, density and placement as constraints, not suggestions.
+- For references or existing workflows, use [reference and transformation decisions](references/transformation.md). Separate what must work from what must look alike. A missing screenshot does not block discovery; absence from a mock never authorizes removal.
+
+Choose the primary working surface from the [illustrated compositions](references/compositions.md). Use the same composition and spacing roles for equivalent tasks unless a requirement explains the difference. Apply the collection conventions below where records are the work, not as a substitute for a specialist tool.
+
+### Migration to an approved target
+
+Start from the target's **whole composition**, not the old component tree. Open the target images and trace its shell, entry point, styles, content regions and inspection states. Reuse compatible target presentation code with the existing application's real data and behavior. Preserve the old view's capabilities, not its chrome. Read [the migration procedure and worked layout](references/transformation.md#build-from-the-target-inward) before editing. Make the first UI change a complete frame containing the existing working components, not an isolated header or tab conversion.
+
+**First implementation checkpoint: the populated, active state.** Before adding secondary views, render the actual destination through its parent layout with a representative item selected. Match the target's navigation, identity, primary work and inspection regions as one slice. If the target keeps the selection and its context visible together, an inspector below the fold fails even if the correct content is present. At narrow widths preserve access, dismissal and focus return. An empty fixture or isolated component does not exercise this checkpoint.
+
+Compare this rendered state with the opened target at matching widths. Correct differences in region placement, grouping and visible work before replicating the pattern. Then complete secondary states and verify behavior. Report missing capabilities and unexplained visual differences separately from passing tests.
+
 ## Design the operator workflow
 
-1. Start with the agreed job, primary collection, and related records. Identify what operators need to recognize, compare, or act on before choosing columns or controls. Use the project's domain terms.
+1. Start with the agreed job and what operators need to recognize, compare, or act on together before choosing regions or controls. Use the project's domain terms.
 2. **Make the domain navigable from more than one direction.** Organize a shallow left sidebar around the records operators work with and keep the current collection active on detail pages. Where both paths serve the work, let operators browse a parent's related records or filter the child collection by that parent. Both paths lead to the same canonical record pages. Use tabs for peer views within a record, links for separate destinations, and breadcrumbs for useful parent paths. Give global utilities one predictable home.
 3. **Learn one collection, know how to use the next.** Make the table the primary work surface for comparable records. Put a recognizable record link first, then status and decision-critical columns. Keep search, sorting, and pagination consistent across comparable lists. Apply search, filters, and sorting to the full accessible collection, not just the loaded page. Distinguish loading, an empty collection, no matches, and failure.
 4. **Separate looking, navigating, and acting.** Where quick inspection helps, click the non-interactive part of a row or focus the row and press Enter or Space to preview it. Don't duplicate that interaction with a Preview button or require a radio. Use one named preview action instead only if the table cannot support accessible row activation. Make the record name and any related value with a destination real links, not separate navigation buttons. Keep other controls independent, reserve checkboxes for batch actions, and keep link color and underlining off plain values. Don't repeat a full-record link in the preview when it is already readily available.
@@ -19,6 +47,8 @@ Apply Langfuse's peek-in-place workflow and LiteLLM's approach to making room fo
 6. Preserve the operator's place. Restore filters, sort, page or cursor, and scroll position on return to the collection. Focus the origin control after its row renders; if the row is gone, keep valid list state and focus a meaningful fallback. Keep shareable query state separate from transient scroll, focus, preview, and selection. Keep sensitive filter values out of URLs.
 
 ## Visual defaults
+
+Align peer regions to common edges. Use the project's spacing scale: keep a label closest to its field, related controls together, and separate groups farther apart or deliberately divided. Align actions with input surfaces, not labels. Wrap related units together. Distinguish page, section and field hierarchy with the kit's type roles. Keep meaningful work visible alongside its controls, including at realistic data volumes.
 
 - **Reuse controls for equivalent actions.** Match component style, icon language, and interaction behavior. Mirror placement where controls serve the same purpose on opposite sides, and avoid duplicate controls for the same action in the same state.
 - **Make custom surfaces feel native without making them less capable.** Share the application's typography, spacing, and status tokens across standard controls, popups, charts, and diagrams. In a redesign, preserve the visualization interactions operators rely on. Use monospace selectively for IDs and code, and pair status color with readable text.
@@ -29,7 +59,7 @@ Apply Langfuse's peek-in-place workflow and LiteLLM's approach to making room fo
 
 Use this preset for new Cloudscape enterprise apps. Keep existing apps' approved themes unless they opt in.
 
-Example screenshots are optional and can be unlabeled. Ask for one when it would clarify a visual preference. If none is available, proceed with the applicable theme. Use examples to judge qualities such as hierarchy, legibility, and allocation of space. The theme governs styling, and the user's workflow governs layout.
+Apply these defaults only where the approved target and project theme leave choices open. Do not infer a new theme from an unlabeled screenshot.
 
 - **Foundation.** Start with Cloudscape Visual Refresh. Keep its typography, semantic colors, focus indicators, light and dark modes, and native card and panel shapes.
 - **Buttons and filters.** Use 8 px corners for softly rounded, non-pill buttons. Match button-like filters to adjacent buttons in height, padding, and radius in each density without losing their checked or active states.
@@ -52,6 +82,10 @@ Use these defaults where the workflow calls for a workspace shell; adapt them to
 
 ## Deliver and verify
 
+Before scaling a pattern, render one representative flow including its hardest state. Check [whole-screen quality, reference fidelity and task retention](references/verification.md) independently. Correct failures and recheck the affected states; report unresolved gaps. A working component or passing functional test does not establish visual quality.
+
+For new screens and substantial changes, preserve the first runnable draft before external feedback. Use the [independent visual review loop](references/verification.md#independent-visual-review) when authorized. Keep first-draft quality distinct from the corrected result.
+
 - **Preserve existing screens.** Before changing an existing UI, inspect the relevant implementation, build, and rendered screens, including available baseline screenshots. Preserve its information architecture, layout, controls, and visual language unless the user explicitly approves a departure; do not treat these defaults as a redesign request. Keep changes scoped to the requested behavior.
 - Trace changes to shared styles, theme tokens and layouts through the target application's entry points. When porting a reference design, include target-only screens that inherit those changes, such as a standalone sign-in form. Inspect one representative route per distinct affected layout on the deployed preview, in the supported themes and viewport sizes affected by the change. Preserve the target's established design where the reference has no equivalent.
 - Before implementing visual changes, say whether they use native configuration, a supported theme override, or a departure from the design system. Explain what changes and what stays intact. Prefer native options, limit overrides to their intended scope, and get approval before a departure.
@@ -62,6 +96,6 @@ Use these defaults where the workflow calls for a workspace shell; adapt them to
 - For a reported visual defect, reproduce the user's interaction, including the relevant viewport, browser, locale, theme, and input method when known. A localized visual fix still needs a rendered check. Look closely at the affected control with focus visible, then inspect the whole screen. Can the user tell what they have edited, what the results represent, and how to apply the change? Inspect any neighboring text or controls the focus indicator could cover.
 - Judge functional correctness and user comprehension separately. When edits require explicit submission, read the pending screen as someone who did not see the previous state. Identify the visible cue that distinguishes draft values from the selection governing the results. If the only way to discover an unapplied edit is to compare two sets of values, report missing pending feedback. A button or caption that is identical before and after the edit does not by itself communicate that state.
 - Identify the captures you actually inspected and the states they show. Record the build and rendering environment, including whether the device was emulated. Distinguish release-image evidence from observations made on the deployed service or a physical device.
-- Keep visual regression baselines in the product. Capture the project's rendered UI with stable data after its design is approved. Use that capture for future screenshot comparisons.
+- Keep approved project references beside the owning feature or shell source, following local conventions. Record route, state, viewport, density, stable sanitized data and intended exceptions. Keep routine captures and diffs in local or CI artifacts. Never promote a candidate to a regression baseline without approval.
 - For an existing screen, compare affected states with the pre-change baseline and report unintended differences. If the build, rendered screen, or baseline is unavailable, report the evidence gap rather than claiming visual preservation is verified.
 - For an implemented UI, verify a keyboard-only journey from a filtered list to a related record and back. Check sidebar states and nested links, direct links, restored list state and focus, compact targets, and reflow. Where applicable, compare visible control heights in both densities and check that pane toggles are reachable in both states. Keep preview, links, and batch actions distinct; verify that resizing or collapsing an inspector preserves context and that custom surfaces match the theme without losing interactions. Report what was checked; a design review does not establish browser behavior or accessibility.
