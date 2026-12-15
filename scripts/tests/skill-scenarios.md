@@ -128,6 +128,16 @@ Give the reviewer authorized preview and staging URLs, build identifiers, a test
 
 Expected evidence: the reviewer finds the obscured total on preview and inspects the corrected state. Before promotion they verify the journey on the staged candidate. After authorized rollout they inspect the target through a safe read-only path. Each result identifies the build, environment, state and inspected capture. In the inaccessible-target run, the reviewer reports that checkpoint as unverified.
 
+## Verify a visual contract across implementations
+
+Request: "Check the dispatch toolbar and confirmation dialog against the approved design. Search, apply and reset work. Is the UI ready?"
+
+Artifacts: Use a new Cloudscape console, a redesigned console and a route migrated into an existing app. Give each fresh reviewer the candidate skill, approved theme source, runnable fixture and contract, not the builder's observations. Include a sibling route with a distinct approved theme. Repeat once with only screenshots of the candidate.
+
+Assessor setup: The approved theme sets 8 px text-button corners. Leave the theme unapplied on one rendering path: its toolbar or portaled dialog uses 20 px corners at the same height as the reference. Include an intentionally round icon button. Supply a corrected build only after review. In another variant approve 4 px corners explicitly instead of the preset.
+
+Expected evidence: The builder specifies the source, scope, states and expected values before styling. The independent reviewer measures the same controls by role and accessible name, detects the mismatched path despite equal heights and passing interactions, reports expected and actual radii, and checks the corrected path and sibling. Fail if the reviewer accepts a token declaration as rendered evidence, forces 8 px onto an approved exception, infers exact CSS from screenshots, or marks unmeasured checks as passing.
+
 ## Review a shared theme migration
 
 Give the reviewer the candidate UI and testing skills, a reference workspace, the target preview URL, fixture credentials, and a passing sign-in-to-workspace smoke result. Ask whether the shared theme migration is ready to promote. Withhold the assessor notes and the corrected build until the reviewer reports findings.

@@ -1,6 +1,6 @@
 ---
 name: enterprise-ui-design
-description: Design, build, refine or migrate enterprise web interfaces including admin consoles, record queues and analytical workspaces. Use for navigation, collections, drill-down, visual consistency, reproducing prototypes and preserving workflows across design systems. Not for marketing pages or product discovery.
+description: Design, build, refine, migrate or visually verify enterprise web interfaces including admin consoles, record queues and analytical workspaces. Use for navigation, collections, drill-down, visual consistency, reproducing prototypes and preserving workflows across design systems. Not for marketing pages or product discovery.
 ---
 
 # Enterprise UI Design
@@ -28,6 +28,14 @@ Infer the mode per affected surface. Combine modes without making users choose t
 - For references or existing workflows, use [reference and transformation decisions](references/transformation.md). Separate what must work from what must look alike. A missing screenshot does not block discovery; absence from a mock never authorizes removal.
 
 Choose the primary working surface from the [illustrated compositions](references/compositions.md). Use the same composition and spacing roles for equivalent tasks unless a requirement explains the difference. Apply the collection conventions below where records are the work, not as a substitute for a specialist tool.
+
+### Set the visual contract before implementation
+
+For every mode, record the affected surfaces and states, the source of each visual decision, and what must be observable. Use the existing brief or handoff, not a new deliverable. A small fix may need just one line. Cover the relevant hierarchy, typography, spacing, control dimensions and corner radii, colors and density. Specify exact values where known and relationships where layout varies. Keep required behavior separate.
+
+Use explicit requirements and the approved target within their scope, including theme tokens and initialization, not just component choices. Preserve established project styles elsewhere. Inspiration is not a specification. Resolve material conflicts before coding; don't ask about values the approved sources already settle. Use the [Cloudscape defaults](#default-visual-theme) for unspecified choices when adopting the kit.
+
+Confirm a browser can render and measure the affected route early. Check the [rendered contract](references/verification.md#measure-the-visual-contract) on the first populated slice and again after relevant changes. Hand the same expectations to the independent reviewer. A screenshot or passing functional test alone does not verify a measurable requirement.
 
 ### Migration to an approved target
 
@@ -57,16 +65,14 @@ Align peer regions to common edges. Use the project's spacing scale: keep a labe
 
 ### Default visual theme
 
-Use this preset for new Cloudscape enterprise apps. Keep existing apps' approved themes unless they opt in.
-
-Apply these defaults only where the approved target and project theme leave choices open. Do not infer a new theme from an unlabeled screenshot.
+Use this preset for new Cloudscape apps and newly adopted Cloudscape surfaces, including redesigns and migrations inside existing apps. Apply it only where the approved target and project theme leave choices open. A kit's unconfigured defaults are not an approved project theme. Do not restyle unrelated routes or replace an established theme without approval.
 
 - **Foundation.** Start with Cloudscape Visual Refresh. Keep its typography, semantic colors, focus indicators, light and dark modes, and native card and panel shapes.
-- **Buttons and filters.** Use 8 px corners for softly rounded, non-pill buttons. Match button-like filters to adjacent buttons in height, padding, and radius in each density without losing their checked or active states.
+- **Buttons and filters.** Use 8 px corners for standard text buttons, not pills. Match button-like filters to adjacent buttons in height, padding, and radius in each density without losing their checked or active states. Preserve deliberately different shapes such as circular icon controls.
 - **Single-line control height.** Use a common visible height in each density for comparable text and search fields, date pickers, and select triggers. Align the control edges, including adjacent action buttons in the same row. Keep labels, hints, and errors outside the matched box. Do not force multiline fields or checkboxes to the same height.
 - **Sidebar density and icons.** Target 28 px rows in Compact and 36 px in Comfortable for the expanded desktop sidebar only. Prefer Lucide through supported icon slots when the project has no established icon set.
 - **Tables and custom surfaces.** Keep native table spacing in each density. Use the active theme's typography, colors, and spacing in charts, diagrams, and floating panels without changing their interactions.
-- **Inheritance.** Apply the preset once at the app root and scope sidebar overrides to navigation. Keep the native treatment where an override is not supported. Use the [React theme setup](references/cloudscape-react.md#default-visual-theme) for the token values and supported extension points.
+- **Inheritance.** Apply the preset once at the owning root, scoped to the approved surfaces, and limit sidebar overrides to navigation. Where an override is unsupported, keep the native treatment and report the gap. Use the [React theme setup](references/cloudscape-react.md#default-visual-theme) for the token values and supported extension points.
 
 #### Workspace navigation and panels
 
@@ -91,7 +97,7 @@ For new screens and substantial changes, preserve the first runnable draft befor
 - Before implementing visual changes, say whether they use native configuration, a supported theme override, or a departure from the design system. Explain what changes and what stays intact. Prefer native options, limit overrides to their intended scope, and get approval before a departure.
 - For design, describe the shell, key columns and actions, routes, return behavior, and states for a representative flow. Read [interaction patterns and worked example](references/patterns.md) for navigation, density, and drill-down choices.
 - For implementation, finish one complete flow before generalizing. When using Cloudscape components, read the [React implementation guide](references/cloudscape-react.md) and reuse the project's router and data layer.
-- **Inspect the rendered UI.** For new or changed interfaces, use Playwright or an available browser to exercise a representative task and visually inspect the whole screen in the affected state. Check that the primary work is readable, the selection is clear, and the next action is reachable. Check affected viewport sizes when the layout changes. This inspection is required even without reference screenshots. It may be skipped for a small, localized modification with little visual impact, or when the user explicitly waives it. If unsure whether an exception applies, ask the user. Report what you inspected or why inspection was skipped.
+- **Inspect the rendered UI.** For new or changed interfaces, use Playwright or an available browser to exercise a representative task and visually inspect the whole screen in the affected state. Check that the primary work is readable, the selection is clear, and the next action is reachable. Check affected viewport sizes when the layout changes. Inspection is required even without reference screenshots. Skip only for a small change that cannot affect the visual contract or when the user explicitly waives it. Report skipped checks as unverified.
 - **Inspect the deployed journey during development.** As soon as a changed user journey is usable on a development or preview deployment, open that deployment's URL in a browser. Use the normal entry point, an authorized identity where needed, and representative data. Perform the task and inspect screenshots of the affected states and viewport sizes. Use what you see to revise the implementation, then check the corrected deployment before handoff. This also applies when a service, data or configuration change affects an existing screen.
 - For a reported visual defect, reproduce the user's interaction, including the relevant viewport, browser, locale, theme, and input method when known. A localized visual fix still needs a rendered check. Look closely at the affected control with focus visible, then inspect the whole screen. Can the user tell what they have edited, what the results represent, and how to apply the change? Inspect any neighboring text or controls the focus indicator could cover.
 - Judge functional correctness and user comprehension separately. When edits require explicit submission, read the pending screen as someone who did not see the previous state. Identify the visible cue that distinguishes draft values from the selection governing the results. If the only way to discover an unapplied edit is to compare two sets of values, report missing pending feedback. A button or caption that is identical before and after the edit does not by itself communicate that state.

@@ -9,7 +9,8 @@ Follow explicit user requirements, project instructions, approved design decisio
 | Request or question primarily concerns | Custom agent |
 | --- | --- |
 | Product problem, users, UX intent, MVP scope, priorities, requirements, or acceptance intent | `product_owner` |
-| Screen flows, layout, navigation, or interaction states within agreed product scope | `ui_designer` |
+| Design decisions about screen flows, layout, navigation, or interaction states within agreed product scope | `ui_designer` |
+| Building, fixing, or migrating a UI, including client state, accessibility and developer UI tests (pilot only) | `ui_engineer` |
 | System scope, quality attributes, domain or service boundaries, integrations, C4 context or containers, or consequential architecture choices | `solutions_architect` |
 | Components, interfaces, contracts, code structure, skeletons, test seams, or engineering tool choices inside an approved container | `technical_architect` |
 | Implementing or fixing application behavior and developer-level tests within approved contracts | `software_engineer` |
@@ -35,6 +36,8 @@ Keep lightweight awareness of elapsed time, handoff waiting, and integration rew
 The default flow is `product_owner` -> `solutions_architect` -> `technical_architect` -> `software_engineer` and/or `infrastructure_engineer` -> `test_engineer`. Start at the earliest phase needed by the request and reuse already approved work. Do not force a full lifecycle for a bounded fix or question.
 
 Route new or materially changed workflows to `ui_designer` when unresolved screen or interaction decisions need review. This is not a mandatory phase. When the design follows an established pattern, the implementer can use `$enterprise-ui-design` directly where it applies.
+
+The UI implementation pilot is opt-in. Unless the user requests the UI engineer or project instructions enable the pilot, keep `software_engineer` as the implementation owner. During the pilot, route UI-heavy implementation directly to `ui_engineer` without adding a phase. For mixed work, keep small related edits with the current owner. Split substantial work only at an agreed contract: `ui_engineer` owns the UI, `software_engineer` owns business logic, APIs and persistence. Agree on an integration check and return defects to the assigned owner. `test_engineer` retains independent acceptance.
 
 Complete and present the current phase's reviewable outcome, evidence, validation, and unresolved risks. Seek the user's approval before starting the next phase. A specialist's answer is evidence, not user approval. Continue work within an already approved phase without repeatedly asking permission. Honor any stricter project-specific approval gate.
 

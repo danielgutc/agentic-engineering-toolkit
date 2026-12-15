@@ -3,16 +3,51 @@
 Use the smallest representative journey that exercises the design risk. Check the initial populated screen and a demanding state (long labels, dense data, wrapped filters, open inspection or conflicting edits). Use the affected widths and densities. Check loading, empty, partial and failure states where the change affects them.
 
 1. **Composition.** Inspect the entire viewport before zooming into details. Can the operator identify the subject, scope, primary work and next action? Look for unrelated sections touching, drifting column edges, buttons aligned to labels, orphaned actions and excessive empty chrome. Check actual rendered gaps against equivalent sibling groups and the design scale, not component names. Intentional shared borders are not missing whitespace.
-2. **Target fidelity.** Where a target exists, compare the same state side by side at matched viewport, theme, density and representative data when possible. Check region order, relative widths, vertical rhythm, typography and visible work before fine styling. Separate necessary extensions from accidental drift. If inputs differ, compare organization rather than claiming pixel parity.
+2. **Target fidelity.** Compare the same state side by side at matched viewport, theme, density and representative data when possible. Check region order, relative widths, vertical rhythm, typography and visible work. Measure the visual contract even when there is no reference screenshot. If inputs differ, compare organization rather than claiming pixel parity.
 3. **Task retention.** Exercise the mapped task by pointer and keyboard, including a capability absent from the mock if applicable. Confirm the exact item, state change, return context and focus. Verify narrow reflow does not hide essential context or controls. A still image cannot prove this.
 
 Correct unintended deviations at the shared layout or component boundary, rerender the failed state and inspect an affected sibling before propagating the pattern. Do not compensate for broken grouping with scattered margins. Report observed results, deliberate departures and unverified checks separately. If only designing, provide these as acceptance checks, not passing results.
 
+## Measure the visual contract
+
+Before implementation, put the expected checks in the existing plan or test: **surface and state | authority | property or relationship | expected value**. Use explicit requirements, approved tokens or measurements from the approved build. Never derive the expected value from the candidate's own styles. A screenshot alone rarely establishes an exact CSS value. For example:
+
+| Surface and state | Authority | Check | Expected |
+| --- | --- | --- | --- |
+| Primary and secondary text buttons, toolbar and dialog | Cloudscape preset | All four computed corner radii | 8 px each |
+| Search field and adjacent action on one line | Approved aligned toolbar | Visible top and bottom edges | Aligned in each supported density |
+
+Use the project's browser tests or a browser evaluation. Wait for data, fonts, theme and layout to settle. Locate each representative control by role and accessible name, then measure the visible surface, not a label, wrapper or hidden copy. Include different variants and rendering contexts such as portals. Repeat in affected modes, densities, widths and interaction states.
+
+- Use `getComputedStyle` or equivalent CSS assertions for individual radii, padding, typography and foreground/background colors. Compare resolved values in the same units and color space. A declared token or a matching control height does not verify its rendered corners.
+- Use `getBoundingClientRect()` for actual sizes, alignment and gaps between elements. Check viewport visibility and occlusion after interaction, not only document width. Allow rounding tolerance only for geometry that needs it, not to excuse an incorrect token.
+
+For example, in a Playwright test with `page` and `expect`, adapt the names and expected value to the contract. A missing or ambiguous control must not pass silently.
+
+```js
+async function checkCorners(page, expect, name, expected) {
+  const control = page.getByRole('button', { name, exact: true });
+  await expect(control).toBeVisible();
+  const radii = await control.evaluate(element => {
+    const style = getComputedStyle(element);
+    return [style.borderTopLeftRadius, style.borderTopRightRadius,
+      style.borderBottomRightRadius, style.borderBottomLeftRadius];
+  });
+  expect(radii, `${name}: corner radii`).toEqual(Array(4).fill(expected));
+}
+
+for (const name of ['Apply filters', 'Reset filters']) {
+  await checkCorners(page, expect, name, '8px');
+}
+```
+
+Record expected versus actual values with the build, state and verdict. An unexplained mismatch fails visual acceptance even if the task works. Fix the shared cause, then remeasure the failed case and a sibling. If measurement is blocked, mark that check unverified and say why. Screenshots still matter for composition and legibility; neither form of evidence replaces the other.
+
 ## Independent visual review
 
 1. **Freeze the first draft.** After the builder's own checks, keep the runnable revision and captures of the populated entry and key interaction at representative desktop and narrow widths. Record the fixture, density and task. Do not replace these captures with a later fix.
-2. **Review without coaching.** Through the coordinator and existing approval rules, give a separate reviewer the task, requirements, any approved target and the runnable draft or captures. Withhold the builder's rationale and suspected defects. Without a target judge composition and task success, not similarity to a preferred layout. Inspect the first viewport as well as the full flow. Mark unseen behavior unverified.
-3. **Return actionable findings.** For each failed check give the state, viewport, visible problem and effect on the task. Correct in a separate revision, then have the reviewer repeat the same checks and verify adjacent states. Keep the original verdict. Stop when checks pass, the agreed review budget is exhausted or a decision is needed. Report remaining failures.
+2. **Review without coaching.** Through the coordinator and existing approval rules, give a separate reviewer the task, requirements, approved references, visual contract and runnable draft. Withhold the builder's rationale, readings and suspected defects. The reviewer checks the expectations against their sources, independently remeasures the same controls and inspects the first viewport and full flow. If only captures are available, report measurable CSS and unseen behavior as unverified. Do not invent a target where none was approved.
+3. **Return actionable findings.** Report visual conformance separately from task retention. For each failure give the state, viewport, expected and actual result, and effect on the task. Correct in a separate revision, then have the reviewer repeat the same checks and verify adjacent states. Keep the original verdict. Stop when checks pass, the agreed review budget is exhausted or a decision is needed. Report remaining failures.
 
 For example, a cropped narrow screenshot can hide overflow. Compare the document width with the intended viewport in entry, selected and return states. Distinguish intentional scrolling within a table from the whole document widening. After keyboard activation, verify that focus reaches the new content and returns to a meaningful origin; retained search text alone does not establish that.
 

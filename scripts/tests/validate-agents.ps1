@@ -21,6 +21,13 @@ $expectedAgents = [ordered]@{
         Sandbox = 'workspace-write'
         Skills = @('repository-assessment', 'enterprise-ui-design')
     }
+    'ui-engineer.toml' = @{
+        Name = 'ui_engineer'
+        Model = 'gpt-6.2-sol'
+        ReasoningEffort = 'medium'
+        Sandbox = 'workspace-write'
+        Skills = @('repository-assessment', 'enterprise-ui-design', 'test-driven-development', 'integration-e2e-testing', 'implementation-workspace-layout')
+    }
     'solutions-architect.toml' = @{
         Name = 'solutions_architect'
         Model = 'gpt-6.2-sol'
@@ -54,7 +61,7 @@ $expectedAgents = [ordered]@{
         Model = 'gpt-6.1-terra'
         ReasoningEffort = 'high'
         Sandbox = 'workspace-write'
-        Skills = @('repository-assessment', 'implementation-workspace-layout', 'integration-e2e-testing', 'code-review')
+        Skills = @('repository-assessment', 'implementation-workspace-layout', 'integration-e2e-testing', 'enterprise-ui-design', 'code-review')
     }
 }
 
