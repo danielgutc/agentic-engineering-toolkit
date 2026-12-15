@@ -12,6 +12,7 @@ Use tests to clarify and drive one observable behavior at a time.
 1. Identify the approved requirement or contract identifier, observable behavior, owning boundary, and failure case.
    Set completion criteria and identify high-risk assumptions, including real dependencies where present. Check risky boundary assumptions early against approved dependencies, then grow the smallest complete behavior through focused TDD slices. Mocks alone do not establish that a real boundary works; report unavailable environments as evidence gaps.
 2. Select the lowest test level that provides trustworthy feedback without crossing unrelated boundaries.
+   Prefer the test runner's temporary directory and automatic cleanup. For pytest, use `tmp_path` and leave `--basetemp` unset by default. If an override is necessary, give each concurrent run a fresh, exclusively owned OS temporary directory. Pytest can clear that directory on startup. Remove it in teardown even when the test fails. Avoid per-run folders in the source tree.
 3. Add one focused executable specification and run it to confirm it fails for the expected behavioral reason.
 4. Implement the smallest skeleton or production change that satisfies the specification.
 5. Run the focused test, then the relevant surrounding unit or component suite.

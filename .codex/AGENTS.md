@@ -31,6 +31,13 @@ Define completion criteria before execution. Implementation owners perform relev
 
 Keep lightweight awareness of elapsed time, handoff waiting, and integration rework. Adjust sequencing or task boundaries when these reveal a delay. Reuse the existing task record or conversation; scale coordination and documentation to the work rather than requiring a separate tracking artifact.
 
+## Workspace hygiene
+
+- Before generating files, note existing workspace changes and track the paths and resources each agent creates in the current task. Include cleanup ownership in delegated work.
+- Use the operating system's temporary directory for scratch scripts, disposable databases, test runs, logs, and diagnostic captures. Keep tool caches and build outputs in their standard locations. If a sandbox requires local scratch space, use a dedicated run directory under an established ignored temporary root.
+- Clean up task-owned scratch files and temporary resources on success, failure, and cancellation. Preserve requested deliverables and retain only required evidence in the designated location. Never delete pre-existing files, shared resources, or another run's output during cleanup.
+- Before handoff, each owner checks their temporary paths and compares workspace changes with the starting state, including ignored outputs they created. The coordinator verifies cleanup across owners and reports any leftovers, their location, and the reason they remain.
+
 ## Phase flow and approvals
 
 The default flow is `product_owner` -> `solutions_architect` -> `technical_architect` -> `software_engineer` and/or `infrastructure_engineer` -> `test_engineer`. Start at the earliest phase needed by the request and reuse already approved work. Do not force a full lifecycle for a bounded fix or question.
