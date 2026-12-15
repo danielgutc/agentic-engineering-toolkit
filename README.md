@@ -29,6 +29,7 @@ CONTRIBUTING.md      Toolkit maintenance rules
 | --- | --- | --- | --- |
 | `product_owner` | `gpt-6.2-sol` (high) | Product outcomes, MVP scope, UX intent, and testable requirements | Workspace write |
 | `ui_designer` | `gpt-6.2-sol` (high) | Screen flows, layout, navigation, and interaction states within agreed product scope | Workspace write |
+| `ui_engineer` (pilot) | `gpt-6.2-sol` (medium) | UI implementation and migration, client state, accessibility, developer tests and rendered browser checks | Workspace write |
 | `solutions_architect` | `gpt-6.2-sol` (xhigh) | System boundaries, domain architecture, C4 context and containers, and solution tradeoffs | Workspace write |
 | `technical_architect` | `gpt-6.2-sol` (high) | Container internals, components, interfaces, skeletons, test strategy, and engineering toolsets | Workspace write |
 | `software_engineer` | `gpt-6.1-terra` (high) | TDD implementation of approved behavior and developer-level tests | Workspace write |
@@ -41,11 +42,15 @@ The default ownership flow is `product_owner -> solutions_architect -> technical
 
 `ui_designer` is a conditional specialist for screen and interaction decisions that need review before implementation. It hands off an annotated screen flow and explicitly uses `$enterprise-ui-design` for enterprise consoles. Routine changes that follow an established design do not need a separate handoff.
 
+The **UI engineering pilot** is an alternative implementation owner, not a new phase. To try it once, ask: "Use `ui_engineer` to implement the approved results screen and verify the keyboard journey on desktop and phone." In Copilot use `ui-engineer`. To enable automatic routing for a project, add "Enable the UI engineering pilot for UI implementation" to its coordinator instructions. Installation alone does not change the default route.
+
+During the pilot, UI-heavy work goes directly to the UI engineer. It uses `$enterprise-ui-design` for enterprise interfaces, checks visual references separately from required capabilities, and inspects rendered screenshots before handoff. The software engineer retains business logic, APIs and persistence. Small related edits stay with the current owner; the test engineer still supplies independent acceptance.
+
 Before the first draft, `$enterprise-ui-design` checks the brief and project evidence. It asks only about unresolved choices that would change the design, usually in one short round. For example, whether reviewers compare records side by side matters more than which control opens the details. A clear brief needs no questionnaire.
 
 For UI migrations, name the approved visual target and any newer requirements. `$enterprise-ui-design` distinguishes target, inspiration and pre-change evidence, maps existing tasks even without legacy screenshots, and checks layout separately from behavior. Keep approved, sanitized references beside the owning feature or shell; keep run captures and diffs out of the reference set. The [composition catalog](.agents/skills/enterprise-ui-design/references/compositions.md) also supports work without a target.
 
-For new screens and substantial changes, [independent visual review](.agents/skills/enterprise-ui-design/references/verification.md#independent-visual-review) keeps the first runnable draft separate from fixes. When authorized, a separate reviewer checks the operator's task on desktop and narrow screens, reports visible failures and rechecks corrections. Self-review alone does not establish independent acceptance.
+For new screens and substantial changes, [independent visual review](.agents/skills/enterprise-ui-design/references/verification.md#independent-visual-review) keeps the first runnable draft separate from fixes. The builder and authorized reviewer use the same [visual contract](.agents/skills/enterprise-ui-design/references/verification.md#measure-the-visual-contract): the expected appearance, its source and how to check it. Each measures rendered controls independently. A passing workflow or screenshot alone cannot verify exact CSS values. Report missing measurements as unverified.
 
 The root [`AGENTS.md`](AGENTS.md) contains repository-specific maintenance instructions. The reusable [`Codex routing instructions`](.codex/AGENTS.md) and [`Copilot routing instructions`](.github/copilot-instructions.md) ask their respective coordinators to infer the appropriate custom agent from an engineering request, so the user does not need to tag an agent. The installer copies them into `~/.codex/AGENTS.md` and `~/.copilot/copilot-instructions.md`; each coordinator remains responsible for approvals between lifecycle phases. Project-specific root `AGENTS.md` files can add local constraints. Toolkit maintenance conventions are also documented in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
@@ -88,7 +93,9 @@ For reported UI defects, `enterprise-ui-design` guides inspection of the affecte
 
 Skill entrypoints stay focused. Conditional detail, such as strategic versus tactical domain-driven design, is loaded from references only when the task needs it.
 
-Use `$enterprise-ui-design` for table-first consoles with collapsible icon-led navigation and multiple paths through related records. Preview from the row, navigate through record links rather than extra buttons, and reserve checkboxes for batch actions. Match the heights of single-line inputs and adjacent actions. Where the workflow needs a workspace shell, use an explicit context picker, independently resizable panes with matching toggles, and narrow-screen overlays instead of forced splits. Keep long sidebars in one scroll area and add secondary location text to distinguish similar destinations. Apply the default visual preset at the root of new Cloudscape apps; existing apps opt in. The skill adapts to the approved stack without requiring a migration.
+Use `$enterprise-ui-design` for table-first consoles with collapsible icon-led navigation and multiple paths through related records. Preview from the row, navigate through record links rather than extra buttons, and reserve checkboxes for batch actions. Match the heights of single-line inputs and adjacent actions. Where the workflow needs a workspace shell, use an explicit context picker, independently resizable panes with matching toggles, and narrow-screen overlays instead of forced splits. Keep long sidebars in one scroll area and add secondary location text to distinguish similar destinations. The skill adapts to the approved stack without requiring a migration.
+
+New Cloudscape apps and newly migrated surfaces use the [visual preset](.agents/skills/enterprise-ui-design/SKILL.md#default-visual-theme) wherever the approved target and project theme leave choices open. For example, standard text buttons use 8 px corners. Preserve established themes and unrelated routes.
 
 Example screenshots are optional. Inspect the rendered interface during a representative task unless the change is small and localized or the user waives inspection. Each product owns its approved visual regression baselines.
 

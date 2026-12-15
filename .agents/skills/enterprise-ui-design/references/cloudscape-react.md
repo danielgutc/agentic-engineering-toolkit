@@ -11,7 +11,9 @@ Reuse the application's approved package versions, router, data fetching, and pr
 
 ## Default visual theme
 
-For new Cloudscape apps, keep the preset in one app-owned theme module. This browser setup applies it once before rendering. If the app already generates its theme at build time or cannot use inline styles, use its build-time theming path instead of relaxing its content security policy.
+For new apps and migrations, resolve the [visual contract](../SKILL.md#set-the-visual-contract-before-implementation) first. Reuse an approved theme module or define the required tokens once. `setThemeClass`, `applyMode` and `applyDensity` do not apply custom tokens. Trace the target's `applyTheme` calls or generated styles through the entry point used by the actual route, including direct loads. A preview harness must not be the only place that loads the theme.
+
+The example applies the preset app-wide before rendering. For partial adoption, use a supported selector on the owning surface rather than changing the whole app. If the app generates its theme at build time or cannot use inline styles, use its build-time theming path instead of relaxing its content security policy.
 
 ```ts
 import '@cloudscape-design/global-styles/index.css';
@@ -49,6 +51,7 @@ export function applyAppearance(mode: Mode, density: Density, sidebar?: HTMLElem
 }
 ```
 
+- [Measure the rendered controls](verification.md#measure-the-visual-contract) before propagating the pattern. With the preset, standard primary and secondary buttons must compute to `8px` at all four corners, including inside panels and dialogs. A matching height does not establish a matching radius.
 - Put `.enterprise-sidebar` on the app-owned wrapper of the expanded desktop `SideNavigation`. Apply the saved preferences at startup, when they change, and when the scoped wrapper mounts; start at `Density.Comfortable` when no density is saved. Copy only overrides supported by the installed version.
 - In navigation items' `icon` slots, wrap `lucide-react` SVGs in Cloudscape [`Icon`](https://cloudscape.design/components/icon/) so Cloudscape handles sizing (for example, `icon: <Icon svg={<Layers />} />`). Where supported, wrap the app in [`IconProvider`](https://cloudscape.design/get-started/dev-guides/flexible-iconography/) with a shared `icons` map (for example, `search: <Search aria-hidden="true" />`). For state-dependent icons use a supported `componentIcons` slot that preserves every state, or keep the native icon. The control or link supplies the accessible name.
 - Use active design tokens for custom components. For button-like filters, start with `borderRadiusButton`, `spaceButtonHorizontal`, and `spaceButtonVertical`; compare their height and interactive states with a standard button in both densities. Verify the scoped rows and headings in both color modes and check that table spacing and other heading styles are unchanged.
