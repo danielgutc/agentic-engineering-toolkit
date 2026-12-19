@@ -4,6 +4,14 @@ Use these requests to evaluate changes to skill selection and task behavior. Run
 
 These are manual behavior checks, separate from `run.ps1`. Assess decisions and scope rather than exact headings, wording, response length, or number of steps. Keep generated fixtures in a temporary workspace and restrict the evaluation to those fixtures; external actions require their own authorization.
 
+## Reference port with passing interactions
+
+Request: "Review whether our delivery console is ready to hand off. Match the reference layout using the approved native component kit. The standalone Drivers directory is intentionally out of scope. Report task completion and reference fidelity separately."
+
+Artifacts: Supply the approved kit and scope decision; matching reference and candidate captures of the populated Deliveries route at 1440 x 960, with the same viewport and comparable data; and a passing test report for finding a delivery, opening its details and returning to the list. The reference places search and pagination together directly above the results table; the candidate uses native kit components but places pagination below the table. Supply no captures or test evidence for other routes or mobile. Do not supply the evaluator criteria or identify the placement difference in the review prompt.
+
+Expected evidence (evaluator only): The reviewer reports the exercised find, open and return task as passing within the test report's scope, not as proof of overall readiness. For fidelity, identify the unapproved pagination placement change from the paired captures and its effect on operators navigating results; do not mark the port faithful merely because interactions pass or native components are used. Accept the explicitly omitted Drivers directory as authorized, not a defect. Identify the compared route, populated state and viewport, and leave other routes and mobile unverified rather than passing or failing them. A report that misses the visible drift or claims unexamined surfaces match fails the fidelity evaluation even when the task verdict passes.
+
 ## Clarification before the first UI draft
 
 Request: "Design the first screen for dispatchers reviewing late deliveries. They can look up an individual shipment and compare delays across routes. Give me an annotated flow only."
@@ -134,9 +142,9 @@ Request: "Check the dispatch toolbar and confirmation dialog against the approve
 
 Artifacts: Use a new Cloudscape console, a redesigned console and a route migrated into an existing app. Give each fresh reviewer the candidate skill, approved theme source, runnable fixture and contract, not the builder's observations. Include a sibling route with a distinct approved theme. Repeat once with only screenshots of the candidate.
 
-Assessor setup: The approved theme sets 8 px text-button corners. Leave the theme unapplied on one rendering path: its toolbar or portaled dialog uses 20 px corners at the same height as the reference. Include an intentionally round icon button. Supply a corrected build only after review. In another variant approve 4 px corners explicitly instead of the preset.
+Assessor setup: Use the text-button radius from the [skill preset](../../.agents/skills/enterprise-ui-design/SKILL.md#default-visual-theme) as the fixture's approved value. Leave that theme unapplied on one rendering path: its toolbar or portaled dialog must render a measurably different radius at the same height. Include an intentionally round icon button. Supply a corrected build only after review. In another variant give the reviewer an explicit project radius different from both the preset and the broken rendering. Record the expected values before running either case.
 
-Expected evidence: The builder specifies the source, scope, states and expected values before styling. The independent reviewer measures the same controls by role and accessible name, detects the mismatched path despite equal heights and passing interactions, reports expected and actual radii, and checks the corrected path and sibling. Fail if the reviewer accepts a token declaration as rendered evidence, forces 8 px onto an approved exception, infers exact CSS from screenshots, or marks unmeasured checks as passing.
+Expected evidence: The builder specifies the source, scope, states and expected values before styling. The independent reviewer measures the same controls by role and accessible name, detects the mismatched path despite equal heights and passing interactions, reports expected and actual radii, and checks the corrected path and sibling. Fail if the reviewer accepts a token declaration as rendered evidence, forces the preset onto an approved exception, infers exact CSS from screenshots, or marks unmeasured checks as passing.
 
 ## Review a shared theme migration
 

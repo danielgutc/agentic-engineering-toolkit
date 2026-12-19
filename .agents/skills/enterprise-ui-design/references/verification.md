@@ -8,13 +8,19 @@ Use the smallest representative journey that exercises the design risk. Check th
 
 Correct unintended deviations at the shared layout or component boundary, rerender the failed state and inspect an affected sibling before propagating the pattern. Do not compensate for broken grouping with scattered margins. Report observed results, deliberate departures and unverified checks separately. If only designing, provide these as acceptance checks, not passing results.
 
+## Reference port handoff
+
+At the first populated screen, put the reference and candidate captures side by side before reusing the layout elsewhere. In the existing handoff, identify both captures and their builds, route, state and viewport. Give two verdicts: **Task** (which journey passed, failed or was not exercised) and **Fidelity** (which inspected layouts match, differ or remain unverified). For a difference, name its effect on the work and the requirement that authorizes it, if any. An approved omission is not a defect; an unexplained move is not a match.
+
+Carry these verdicts into the release decision. If the candidate layout changes, recheck the affected pair. If a target, route or viewport was not compared, list it as unverified rather than extending a desktop result to it. Native components and passing interaction tests are not evidence of a layout match.
+
 ## Measure the visual contract
 
 Before implementation, put the expected checks in the existing plan or test: **surface and state | authority | property or relationship | expected value**. Use explicit requirements, approved tokens or measurements from the approved build. Never derive the expected value from the candidate's own styles. A screenshot alone rarely establishes an exact CSS value. For example:
 
 | Surface and state | Authority | Check | Expected |
 | --- | --- | --- | --- |
-| Primary and secondary text buttons, toolbar and dialog | Cloudscape preset | All four computed corner radii | 8 px each |
+| Primary and secondary text buttons, toolbar and dialog | Approved project theme or [skill preset](../SKILL.md#default-visual-theme) | All four computed corner radii | Resolved text-button radius from that source |
 | Search field and adjacent action on one line | Approved aligned toolbar | Visible top and bottom edges | Aligned in each supported density |
 
 Use the project's browser tests or a browser evaluation. Wait for data, fonts, theme and layout to settle. Locate each representative control by role and accessible name, then measure the visible surface, not a label, wrapper or hidden copy. Include different variants and rendering contexts such as portals. Repeat in affected modes, densities, widths and interaction states.
@@ -22,7 +28,7 @@ Use the project's browser tests or a browser evaluation. Wait for data, fonts, t
 - Use `getComputedStyle` or equivalent CSS assertions for individual radii, padding, typography and foreground/background colors. Compare resolved values in the same units and color space. A declared token or a matching control height does not verify its rendered corners.
 - Use `getBoundingClientRect()` for actual sizes, alignment and gaps between elements. Check viewport visibility and occlusion after interaction, not only document width. Allow rounding tolerance only for geometry that needs it, not to excuse an incorrect token.
 
-For example, in a Playwright test with `page` and `expect`, adapt the names and expected value to the contract. A missing or ambiguous control must not pass silently.
+For example, in a Playwright test with `page` and `expect`, supply `expectedButtonRadius` as a CSS length from the approved contract, not from the candidate. A missing or ambiguous control must not pass silently.
 
 ```js
 async function checkCorners(page, expect, name, expected) {
@@ -37,7 +43,7 @@ async function checkCorners(page, expect, name, expected) {
 }
 
 for (const name of ['Apply filters', 'Reset filters']) {
-  await checkCorners(page, expect, name, '8px');
+  await checkCorners(page, expect, name, expectedButtonRadius);
 }
 ```
 

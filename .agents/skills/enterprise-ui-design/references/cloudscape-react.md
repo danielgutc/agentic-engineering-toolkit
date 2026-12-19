@@ -13,47 +13,32 @@ Reuse the application's approved package versions, router, data fetching, and pr
 
 For new apps and migrations, resolve the [visual contract](../SKILL.md#set-the-visual-contract-before-implementation) first. Reuse an approved theme module or define the required tokens once. `setThemeClass`, `applyMode` and `applyDensity` do not apply custom tokens. Trace the target's `applyTheme` calls or generated styles through the entry point used by the actual route, including direct loads. A preview harness must not be the only place that loads the theme.
 
-The example applies the preset app-wide before rendering. For partial adoption, use a supported selector on the owning surface rather than changing the whole app. If the app generates its theme at build time or cannot use inline styles, use its build-time theming path instead of relaxing its content security policy.
+When adopting the [skill preset](../SKILL.md#default-visual-theme), copy [cloudscape-theme.ts](../assets/cloudscape-theme.ts) into the app's theme directory and adapt it to the approved project theme. Optionally copy and import [workspace.css](../assets/workspace.css) there for app-owned chart or detail regions. It does not style native Cloudscape controls. No runtime import should depend on the toolkit checkout or installed skill path.
+
+Mark the owning root with `data-enterprise-workspace`. Inside it, use `data-workspace-sidebar` only on the expanded desktop navigation wrapper and `data-workspace-surface` only on a custom region that needs the CSS. Set mode, density and theme class on the owning elements, not the document body on a mixed-theme route. For a full-app preset the body itself can be the marked root. Check portaled controls separately: a portal outside the root needs its own approved theme boundary. If runtime styles are disallowed, generate the two scoped stylesheets at build time with the public theming API instead of relaxing the content security policy.
 
 ```ts
 import '@cloudscape-design/global-styles/index.css';
 import { applyTheme } from '@cloudscape-design/components/theming';
-import { colorTextBodySecondary, fontSizeBodyM, fontWeightNormal } from '@cloudscape-design/design-tokens';
-import { applyDensity, applyMode, Density, Mode, setThemeClass, Theme } from '@cloudscape-design/global-styles';
+import { applyDensity, applyMode, Density, Mode, setThemeClass } from '@cloudscape-design/global-styles';
+import { defaultDensity, navigationTheme, surfaceTheme, themeClass } from './cloudscape-theme';
 
-setThemeClass(Theme.VisualRefresh);
+export function installWorkspaceTheme() {
+  const surface = applyTheme(surfaceTheme);
+  const navigation = applyTheme(navigationTheme);
+  return () => { navigation.reset(); surface.reset(); };
+}
 
-applyTheme({
-  baseThemeId: 'visual-refresh',
-  theme: { tokens: { borderRadiusButton: '8px' } },
-});
-
-applyTheme({
-  baseThemeId: 'visual-refresh',
-  selector: '.enterprise-sidebar',
-  theme: {
-    tokens: {
-      sizeSideNavigationItemHeight: { compact: '28px', comfortable: '36px' },
-      fontSizeExpandableHeading: fontSizeBodyM,
-      fontWeightHeadingS: fontWeightNormal,
-      colorTextExpandableSectionDefault: colorTextBodySecondary,
-    },
-  },
-});
-
-export function applyAppearance(mode: Mode, density: Density, sidebar?: HTMLElement | null) {
-  applyMode(mode);
-  applyDensity(density);
-  if (sidebar) {
-    applyMode(mode, sidebar);
-    applyDensity(density, sidebar);
-  }
+export function applyAppearance(target: HTMLElement, mode: Mode, density: Density = defaultDensity) {
+  setThemeClass(themeClass, target);
+  applyMode(mode, target);
+  applyDensity(density, target);
 }
 ```
 
-- [Measure the rendered controls](verification.md#measure-the-visual-contract) before propagating the pattern. With the preset, standard primary and secondary buttons must compute to `8px` at all four corners, including inside panels and dialogs. A matching height does not establish a matching radius.
-- Put `.enterprise-sidebar` on the app-owned wrapper of the expanded desktop `SideNavigation`. Apply the saved preferences at startup, when they change, and when the scoped wrapper mounts; start at `Density.Comfortable` when no density is saved. Copy only overrides supported by the installed version.
-- In navigation items' `icon` slots, wrap `lucide-react` SVGs in Cloudscape [`Icon`](https://cloudscape.design/components/icon/) so Cloudscape handles sizing (for example, `icon: <Icon svg={<Layers />} />`). Where supported, wrap the app in [`IconProvider`](https://cloudscape.design/get-started/dev-guides/flexible-iconography/) with a shared `icons` map (for example, `search: <Search aria-hidden="true" />`). For state-dependent icons use a supported `componentIcons` slot that preserves every state, or keep the native icon. The control or link supplies the accessible name.
+- [Measure the rendered controls](verification.md#measure-the-visual-contract) against the resolved contract, including buttons inside panels and dialogs. A matching height does not establish a matching radius.
+- On the client, call `installWorkspaceTheme()` once at startup and keep its cleanup for teardown. Call `applyAppearance` with the current preferences on the workspace root and each scoped sidebar when mounted or preferences change. Use only overrides supported by the installed version.
+- In navigation items' `icon` slots, wrap the chosen SVGs in Cloudscape [`Icon`](https://cloudscape.design/components/icon/) so Cloudscape handles sizing. Where supported, use [`IconProvider`](https://cloudscape.design/get-started/dev-guides/flexible-iconography/) with a shared `icons` map. For state-dependent icons use a supported `componentIcons` slot that preserves every state, or keep the native icon. The control or link supplies the accessible name.
 - Use active design tokens for custom components. For button-like filters, start with `borderRadiusButton`, `spaceButtonHorizontal`, and `spaceButtonVertical`; compare their height and interactive states with a standard button in both densities. Verify the scoped rows and headings in both color modes and check that table spacing and other heading styles are unchanged.
 
 - Use native `Input`, `DatePicker`, `Select`, and `Button` sizing where it meets the shared control height. Use supported size variants or theme tokens before adjusting app-owned controls to match the rendered height for that density. Align control surfaces, not `FormField` wrappers with labels or validation text. Compare rendered bounds of peer controls in Comfortable and Compact, including when a field has an error or the layout wraps. Keep the native sizing and flag any mismatch that cannot be resolved through public APIs rather than clipping controls or overriding generated markup.
