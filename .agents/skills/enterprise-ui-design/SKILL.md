@@ -25,6 +25,7 @@ Infer the mode per affected surface. Combine modes without making users choose t
 
 - **Create** from the operator's task when no design exists. **Extend** by fitting new capabilities into the closest established pattern. **Refine** a defect without rearranging unrelated work.
 - **Redesign** permits rethinking presentation, not dropping tasks. **Migrate** transfers capabilities across frameworks. **Reproduce** treats approved composition, hierarchy, density and placement as constraints, not suggestions.
+- "Start over" changes the draft, not the chosen component kit or deferred scope. For example, try a different layout using the agreed kit without restoring an excluded section. If a runnable prototype could be either inspiration or the layout to keep, inspect it first. If that distinction still changes the draft, ask which the user intends and wait. An explicit "match the prototype" settles the question: reuse its compatible layout and components.
 - For references or existing workflows, use [reference and transformation decisions](references/transformation.md). Separate what must work from what must look alike. A missing screenshot does not block discovery; absence from a mock never authorizes removal.
 
 Choose the primary working surface from the [illustrated compositions](references/compositions.md). Use the same composition and spacing roles for equivalent tasks unless a requirement explains the difference. Apply the collection conventions below where records are the work, not as a substitute for a specialist tool.
@@ -35,7 +36,7 @@ For every mode, record the affected surfaces and states, the source of each visu
 
 Use explicit requirements and the approved target within their scope, including theme tokens and initialization, not just component choices. Preserve established project styles elsewhere. Inspiration is not a specification. Resolve material conflicts before coding; don't ask about values the approved sources already settle. Use the [Cloudscape defaults](#default-visual-theme) for unspecified choices when adopting the kit.
 
-Confirm a browser can render and measure the affected route early. Check the [rendered contract](references/verification.md#measure-the-visual-contract) on the first populated slice and again after relevant changes. Hand the same expectations to the independent reviewer. A screenshot or passing functional test alone does not verify a measurable requirement.
+Confirm a browser can render and measure the affected route early. Check the [rendered contract](references/verification.md#measure-the-visual-contract) on the first populated slice and again after relevant changes. For a reference port, [compare that slice with the target](references/verification.md#reference-port-handoff) before extending the layout. Hand the same expectations to the independent reviewer. A screenshot or passing functional test alone does not verify a measurable requirement.
 
 ### Migration to an approved target
 
@@ -67,12 +68,12 @@ Align peer regions to common edges. Use the project's spacing scale: keep a labe
 
 Use this preset for new Cloudscape apps and newly adopted Cloudscape surfaces, including redesigns and migrations inside existing apps. Apply it only where the approved target and project theme leave choices open. A kit's unconfigured defaults are not an approved project theme. Do not restyle unrelated routes or replace an established theme without approval.
 
-- **Foundation.** Start with Cloudscape Visual Refresh. Keep its typography, semantic colors, focus indicators, light and dark modes, and native card and panel shapes.
-- **Buttons and filters.** Use 8 px corners for standard text buttons, not pills. Match button-like filters to adjacent buttons in height, padding, and radius in each density without losing their checked or active states. Preserve deliberately different shapes such as circular icon controls.
+- **Preset assets.** Use [cloudscape-theme.ts](assets/cloudscape-theme.ts) for the base theme, button corners, default density and expanded sidebar tokens. For app-owned panels and chart containers, use the optional [workspace.css](assets/workspace.css). Neither asset applies itself to an application. Follow the [React setup](references/cloudscape-react.md#default-visual-theme) to opt in.
+- **Buttons and filters.** Match button-like filters to adjacent buttons in height, padding, and radius in each density without losing their checked or active states. Preserve deliberately different shapes such as circular icon controls and keep native focus indicators, card and panel shapes.
 - **Single-line control height.** Use a common visible height in each density for comparable text and search fields, date pickers, and select triggers. Align the control edges, including adjacent action buttons in the same row. Keep labels, hints, and errors outside the matched box. Do not force multiline fields or checkboxes to the same height.
-- **Sidebar density and icons.** Target 28 px rows in Compact and 36 px in Comfortable for the expanded desktop sidebar only. Prefer Lucide through supported icon slots when the project has no established icon set.
+- **Sidebar density and icons.** Respect the saved density. Apply navigation overrides only to the expanded desktop sidebar. Prefer Lucide through supported icon slots when the project has no established icon set.
 - **Tables and custom surfaces.** Keep native table spacing in each density. Use the active theme's typography, colors, and spacing in charts, diagrams, and floating panels without changing their interactions.
-- **Inheritance.** Apply the preset once at the owning root, scoped to the approved surfaces, and limit sidebar overrides to navigation. Where an override is unsupported, keep the native treatment and report the gap. Use the [React theme setup](references/cloudscape-react.md#default-visual-theme) for the token values and supported extension points.
+- **Inheritance.** Apply the preset once at the owning root, scoped to the approved surfaces, and limit sidebar overrides to navigation. Where an override is unsupported, keep the native treatment and report the gap. See the [React theme setup](references/cloudscape-react.md#default-visual-theme) for how to apply the resolved values.
 
 #### Workspace navigation and panels
 
