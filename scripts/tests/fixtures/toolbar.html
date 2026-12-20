@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order queue toolbar fixture</title>
+  <style>
+    body { font: 1rem/1.5 sans-serif; color: #23332d; margin: 2rem; }
+    main { max-width: 46rem; }
+    form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1rem; }
+    label { display: grid; gap: .25rem; }
+    input, button { box-sizing: border-box; height: 2.5rem; padding-inline: .75rem; font: inherit; }
+    button { background: #254f40; color: white; border: 0; }
+    table { margin-block-start: 1.5rem; border-collapse: collapse; width: 100%; }
+    th, td { padding: .5rem; border-block-end: 1px solid #c8d6cf; text-align: start; }
+    thead { background: #edf4ef; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Order queue</h1>
+    <form>
+      <label>Search <input id="search" type="search"></label>
+      <label>Due before <input id="date" type="date"></label>
+      <button id="apply" type="button">Apply</button>
+    </form>
+    <table id="results" aria-label="Orders">
+      <thead><tr><th>Order</th><th>Customer</th><th>Status</th></tr></thead>
+      <tbody><tr><td>1042</td><td>North</td><td>Held</td></tr></tbody>
+    </table>
+  </main>
+</body>
+</html>

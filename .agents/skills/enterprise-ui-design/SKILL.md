@@ -28,9 +28,13 @@ Infer the mode per affected surface. Combine modes without making users choose t
 - "Start over" changes the draft, not the chosen component kit or deferred scope. For example, try a different layout using the agreed kit without restoring an excluded section. If a runnable prototype could be either inspiration or the layout to keep, inspect it first. If that distinction still changes the draft, ask which the user intends and wait. An explicit "match the prototype" settles the question: reuse its compatible layout and components.
 - For references or existing workflows, use [reference and transformation decisions](references/transformation.md). Separate what must work from what must look alike. A missing screenshot does not block discovery; absence from a mock never authorizes removal.
 
+When choosing a layout, use one prompt in the existing design brief: **Sketch the moment before and after the main choice. What must stay visible, what changes, and what can recede?** For a port with an approved reference, annotate those two states to show what the arrangement preserves; this is not permission to redesign it. For a new UI, compare two plausible arrangements for the hardest decision and choose the one that keeps the necessary facts together. For example, a ranked list can reveal the earliest available slot; a shared timeline can reveal when two schedules overlap.
+
 Choose the primary working surface from the [illustrated compositions](references/compositions.md). Use the same composition and spacing roles for equivalent tasks unless a requirement explains the difference. Apply the collection conventions below where records are the work, not as a substitute for a specialist tool.
 
 ### Set the visual contract before implementation
+
+For paired good and bad examples, [name and check the visible difference](references/verification.md#measure-the-visual-contract) before calling the candidate a match; do not copy unrelated styling.
 
 For every mode, record the affected surfaces and states, the source of each visual decision, and what must be observable. Use the existing brief or handoff, not a new deliverable. A small fix may need just one line. Cover the relevant hierarchy, typography, spacing, control dimensions and corner radii, colors and density. Specify exact values where known and relationships where layout varies. Keep required behavior separate.
 

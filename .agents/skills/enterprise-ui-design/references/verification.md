@@ -16,6 +16,10 @@ Carry these verdicts into the release decision. If the candidate layout changes,
 
 ## Measure the visual contract
 
+When a reference shows both **prefer** and **avoid**, name the visible difference before styling. Check that the same criterion rejects the negative example and accepts the positive *before* applying it to the rendered candidate. If it accepts both, it does not detect the defect. For a screenshot-only reference, judge the visible relationship; do not infer an exact CSS value. Use approved project values where specified. An illustration is not authority for unrelated colors, borders, typography or dimensions.
+
+For the [toolbar comparison](visual-examples/toolbar.svg), look at the control boxes, not the labels: adjacent controls have a visible gap, Apply lines up with the inputs, and results start below the controls with a distinct gap. In the candidate, measure those same edges at the comparable single-row state. A wrapped toolbar needs its own layout expectation, not the desktop alignment assertion.
+
 Before implementation, put the expected checks in the existing plan or test: **surface and state | authority | property or relationship | expected value**. Use explicit requirements, approved tokens or measurements from the approved build. Never derive the expected value from the candidate's own styles. A screenshot alone rarely establishes an exact CSS value. For example:
 
 | Surface and state | Authority | Check | Expected |
