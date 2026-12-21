@@ -75,11 +75,11 @@ Give `SpaceBetween` the peers it should separate. A single fragment wrapping bot
 
 Use a nested group for a tighter relationship, not a fragment around all peers. Check computed edges of the rendered sections in both densities, including conditional children. Do not hard-code a pixel adjustment for one density.
 
-### Negative example: uneven gaps between peer cards
+### Compare spacing between peer cards
 
-![Incorrect spacing: the circled gap above Skills read is larger than the one below it](visual-examples/uneven-card-gaps.png)
+![Before: 36 px above Skills read and 20 px below. After: both gaps are 20 px.](visual-examples/card-spacing.svg)
 
-The upper gap is 36 px: the tab panel adds 16 px of bottom padding to the parent stack's 20 px gap. The lower gap is 20 px. These measurements explain this example, not a universal spacing scale.
+In the [original negative example](visual-examples/uneven-card-gaps.png), the tab panel adds 16 px of bottom padding to the parent stack's 20 px gap. The lower gap stays at 20 px. The corrected view uses one gap per boundary: both 20 px in comfortable mode, both 16 px in compact mode. Use the project's spacing scale, not these example values.
 
 Give each boundary one spacing owner. When a tab panel ends with a card and the next card sits outside the tabs, let the parent stack separate them. Use `disableContentPaddings` and restore only the intended top inset with `Box` if needed. Compare both visible border-to-border gaps in comfortable and compact mode, including after switching tabs. Measuring only the wrappers can hide the extra padding.
 
