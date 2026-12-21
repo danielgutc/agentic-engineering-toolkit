@@ -14,6 +14,8 @@ At the first populated screen, put the reference and candidate captures side by 
 
 Carry these verdicts into the release decision. If the candidate layout changes, recheck the affected pair. If a target, route or viewport was not compared, list it as unverified rather than extending a desktop result to it. Native components and passing interaction tests are not evidence of a layout match.
 
+For the [peer card comparison](visual-examples/card-spacing.svg), measure from the bottom border of one card to the top border of the next. Reject the unequal pair on the left. On the right, both gaps must match the approved spacing token for the active density; equal but collapsed gaps also fail.
+
 ## Measure the visual contract
 
 When a reference shows both **prefer** and **avoid**, name the visible difference before styling. Check that the same criterion rejects the negative example and accepts the positive *before* applying it to the rendered candidate. If it accepts both, it does not detect the defect. For a screenshot-only reference, judge the visible relationship; do not infer an exact CSS value. Use approved project values where specified. An illustration is not authority for unrelated colors, borders, typography or dimensions.
