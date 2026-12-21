@@ -53,6 +53,18 @@ for (const name of ['Apply filters', 'Reset filters']) {
 
 Record expected versus actual values with the build, state and verdict. An unexplained mismatch fails visual acceptance even if the task works. Fix the shared cause, then remeasure the failed case and a sibling. If measurement is blocked, mark that check unverified and say why. Screenshots still matter for composition and legibility; neither form of evidence replaces the other.
 
+## Turn a reported issue into an example
+
+Check existing examples for the same lesson, even on a different screen. Reuse a match, such as the [toolbar comparison](visual-examples/toolbar.svg) for misaligned filter actions. Skip one-off content mistakes, issues without a visible distinction, and cases where the intended result is unclear.
+
+If a comparison would help someone recognize the mistake elsewhere, describe the contrast, why it matters and where it would live. Ask through the coordinator when applicable. For example: "A focus ring can obscure the next label even when the fields fit. May I add a sanitized Avoid / Prefer pair showing covered versus clear labels to the project's form guide?"
+
+Approval to fix the issue or take diagnostic captures is not approval to create a reusable example. Without a yes, leave the example out. If the user already explicitly requested that example and destination, proceed without asking again.
+
+After approval, create the pair in the agreed location. Use fictional data and a small illustration or sanitized captures. Keep the content, state, viewport, density and theme comparable; isolate the reported difference. Label **Avoid** and **Prefer**, supply descriptive alternative text and explain the observable rule. Identify an illustration as such, not proof of a rendered fix. Inspect the pair and [check that the rule distinguishes both cases](#measure-the-visual-contract) before linking it from the relevant guidance.
+
+Keep project examples with the owning feature. Only add a project-neutral example to the toolkit when that destination is approved; use its source `references/visual-examples/`, not an installed copy. Creating an example does not approve publishing it or making it a regression baseline.
+
 ## Independent visual review
 
 1. **Freeze the first draft.** After the builder's own checks, keep the runnable revision and captures of the populated entry and key interaction at representative desktop and narrow widths. Record the fixture, density and task. Do not replace these captures with a later fix.
