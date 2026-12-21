@@ -75,6 +75,14 @@ Give `SpaceBetween` the peers it should separate. A single fragment wrapping bot
 
 Use a nested group for a tighter relationship, not a fragment around all peers. Check computed edges of the rendered sections in both densities, including conditional children. Do not hard-code a pixel adjustment for one density.
 
+### Negative example: uneven gaps between peer cards
+
+![Incorrect spacing: the circled gap above Skills read is larger than the one below it](visual-examples/uneven-card-gaps.png)
+
+The upper gap is 36 px: the tab panel adds 16 px of bottom padding to the parent stack's 20 px gap. The lower gap is 20 px. These measurements explain this example, not a universal spacing scale.
+
+Give each boundary one spacing owner. When a tab panel ends with a card and the next card sits outside the tabs, let the parent stack separate them. Use `disableContentPaddings` and restore only the intended top inset with `Box` if needed. Compare both visible border-to-border gaps in comfortable and compact mode, including after switching tabs. Measuring only the wrappers can hide the extra padding.
+
 ## Data and verification
 
 Use [collection hooks](https://cloudscape.design/get-started/dev-guides/collection-hooks/) only when the client has the full collection. For remote pagination, control query state and selection in the application and apply query operations on the server against the full accessible collection. Ignore stale responses and reconcile selection with query scope. Keep valid inputs during refresh or retry. Use [built-in internationalization](https://cloudscape.design/get-started/for-developers/internationalization/) where available; localize app-specific labels and announcements.
