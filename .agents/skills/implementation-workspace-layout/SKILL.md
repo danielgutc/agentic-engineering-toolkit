@@ -16,9 +16,9 @@ Use the existing architecture and repository conventions to identify the boundar
 ## Workflow
 
 1. Inspect repository instructions, approved architecture, existing implementation roots, build entry points, language manifests, tests, CI paths, packaging, and ignored output. Distinguish repository-wide files from files that govern one implementation unit.
-2. Choose a stable workspace name from the approved unit or established repository vocabulary. In a repository that separates design and implementation, prefer `implementation/<unit>/`. Preserve a well-established equivalent unless migration was requested.
+2. Follow explicit repository instructions and preserve established layouts unless migration was requested. When neither determines placement, use the repository root as the workspace for one approved implementation unit: put production source in `src/`, developer tests in `tests/`, and generated output in ignored `artifacts/` where those names fit the ecosystem. Do not add a `code/` wrapper. For several approved independent units, use `code/<unit>/` for each workspace, with a stable name from the approved unit or repository vocabulary and a technology-native layout inside it.
 3. Keep the workspace self-contained where the technology permits: source or customization assets, unit-local tests, developer documentation, build or package entry points, toolchain selection, and ignored generated output belong within its boundary. Use technology-native names and omit directories that have no owned content.
-4. Keep repository-wide design, cross-workspace acceptance or integration tests, deployment orchestration, and release artifacts at their established repository-level locations. A test belongs in a workspace when it can be owned and run with that unit; it belongs at repository level when it verifies several workspaces or the assembled system.
+4. Keep repository-wide design, cross-workspace acceptance or integration tests, deployment orchestration, and release artifacts at their established repository-level locations. A test belongs in a workspace when it can be owned and run with that unit; it belongs at repository level when it verifies several workspaces or the assembled system. When the workspace is the repository root, keep the unit-local and assembled-system suites distinct in ownership and test entry points.
 5. Allow several projects, packages, or modules inside one workspace when they share ownership and lifecycle. Place independently built or operated units in sibling workspaces only when the approved architecture and delivery model require that separation.
 6. Scope toolchain and build configuration to the smallest directory it intentionally governs. Do not leave language-specific solution, SDK, package, cache, or output settings at repository root merely because one nested workspace uses that language.
 7. Before moving an established workspace, trace relative paths through manifests, project references, scripts, CI, containers, documentation, generated-file checks, IDE metadata, and ignore rules. Update consumers atomically and preserve history where practical.
@@ -26,22 +26,21 @@ Use the existing architecture and repository conventions to identify the boundar
 
 ## Typical shapes
 
-One application containing several language projects:
+One approved implementation unit containing several language projects:
 
 ```text
-implementation/
-  app/
-    src/
-    tests/
-    docs/
-    <workspace and toolchain files>
-    artifacts/                 # generated and ignored
+<repository root>/
+  src/
+  tests/
+  docs/
+  <workspace and toolchain files>
+  artifacts/                   # generated and ignored
 ```
 
 Several approved independent units:
 
 ```text
-implementation/
+code/
   catalog-service/
     <technology-native workspace>
   billing-service/
