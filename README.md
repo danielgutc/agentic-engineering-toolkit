@@ -113,6 +113,8 @@ Skills scale their work to the question. Repository assessment can return a focu
 
 An implementation workspace is an approved unit's owned build, test, documentation, toolchain, and generated-output boundary. It can contain several language projects or packages. Repositories may have one workspace or several independent sibling workspaces, including non-code units such as customized images or database schemas. The workspace skill does not create architecture boundaries; technology-specific skills, such as `dotnet-project-structure`, refine the structure inside an already known workspace.
 
+Follow explicit repository instructions and preserve established layouts unless migration is requested. Otherwise, a single implementation unit uses the repository root as its workspace, with production source in `src/`, developer tests in `tests/`, and generated output in ignored `artifacts/` where those names fit the ecosystem. No `code/` wrapper is needed. Several independent units use `code/<unit>/`, each with its technology-native layout. Keep unit-local developer tests distinct from repository-level tests of the assembled system.
+
 Codex discovers user-level skills under `~/.agents/skills` and user-level custom agents under `~/.codex/agents`.
 
 ## Install
