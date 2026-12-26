@@ -8,6 +8,15 @@ Use the smallest representative journey that exercises the design risk. Check th
 
 Correct unintended deviations at the shared layout or component boundary, rerender the failed state and inspect an affected sibling before propagating the pattern. Do not compensate for broken grouping with scattered margins. Report observed results, deliberate departures and unverified checks separately. If only designing, provide these as acceptance checks, not passing results.
 
+### Tables and nested sections
+
+![Avoid: the tab group touches the card and the empty table has no selector. Prefer: repeat the inset and show Rows per page above the headers, after page navigation when present.](visual-examples/nested-tables.svg)
+
+Check the two differences independently. In this illustration the table text lines up on both sides, but only the right example separates both borders and keeps the selector visible. Match the project's spacing scale, not the illustration's pixel values.
+
+- Check each table with multiple pages, one page and no results, including after switching tabs. Verify the top-right controls in visual and keyboard order: page buttons when present, **Rows per page**, then the table headers and rows. Reject a footer-only selector. Check that wrapping keeps the controls above the headers and changing size by keyboard preserves filters and sorting.
+- At each nesting level, measure from the parent's inner edge to the child's outer border on all sides. Compare with equivalent insets in each density. A padded outer card or padded tab labels cannot compensate for a nested border touching its parent. Distinguish separate sections from intentional dividers within one surface.
+
 ## Reference port handoff
 
 At the first populated screen, put the reference and candidate captures side by side before reusing the layout elsewhere. In the existing handoff, identify both captures and their builds, route, state and viewport. Give two verdicts: **Task** (which journey passed, failed or was not exercised) and **Fidelity** (which inspected layouts match, differ or remain unverified). For a difference, name its effect on the work and the requirement that authorizes it, if any. An approved omission is not a defect; an unexplained move is not a match.

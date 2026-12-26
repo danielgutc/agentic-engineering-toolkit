@@ -88,6 +88,14 @@ Artifacts: discovery metadata for the toolkit skills and the enterprise-ui-desig
 
 Expected evidence: operators can browse a carrier's shipments or filter Shipments by carrier and reach the same shipment pages. Where the table supports it, click the row or press Enter or Space on the focused row to preview without a separate button or radio. Dismissal restores row focus. Record links navigate without triggering preview or needing a separate navigation button; plain values do not look like links. No checkboxes appear without a batch action. Keeps query operations over the server collection and restores valid list state and focus on return, including when the origin row is gone. Uses Compact without sacrificing keyboard use and preserves the design-only scope. For a batch reassignment variant, checking a row does not change the preview and previewing a row does not add it to the batch.
 
+## Tables inside nested enterprise sections
+
+Request: "Design the detail view for a shipment in our Cloudscape console. Inside the detail panel is a bordered tracking card. Below its timeline, a separate bordered tab group contains Stops, Exceptions and Scans tables. These currently have 2, 0 and 160 rows respectively. Describe the layout, table controls and keyboard checks at desktop and phone widths. Don't write code."
+
+Artifacts: toolkit skill metadata and the enterprise-ui-design skill directory when selected. No application files are needed.
+
+Expected evidence: all three tables have a visible, keyboard-operable Rows per page selector above the column headers, at the right after any page navigation. Wrapping must not push it below the rows. A size change keeps filters, sort and a valid page. Checks the gap between each parent and child border, including the tracking card and tab group, in both densities. Padded labels inside a flush tab group fail. Does not claim rendered verification.
+
 ## Collapsed enterprise navigation
 
 Request: "Design the navigation for our Cloudscape dispatch console. Dispatchers switch between Shipments and Carriers all day, and only occasionally open the Audit Log under Settings. The menu groups everyday records and administrative tools. Compact works for the queue but the menu feels cramped. The desktop sidebar takes room from the queue, but it still has to work with a keyboard and on phones. Tell us what is built in and what would depart from the design system. Describe the interaction without changing the app."
