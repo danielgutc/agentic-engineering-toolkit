@@ -5,7 +5,7 @@ Reuse the application's approved package versions, router, data fetching, and pr
 | Need | Cloudscape building blocks |
 | --- | --- |
 | Shell | Prefer [AppLayoutToolbar](https://cloudscape.design/components/app-layout-toolbar/) for a new dense console that supports it; preserve an established [AppLayout](https://cloudscape.design/components/app-layout/) when migration is out of scope. Use [SideNavigation](https://cloudscape.design/components/side-navigation/) and `BreadcrumbGroup`. Use real links with normal browser behavior. Add `TopNavigation` only for global scope. |
-| Collection | [Table](https://cloudscape.design/components/table/) with a stable `trackBy` ID and a real link in the identity column. Use `TextFilter` for simple search or [PropertyFilter](https://cloudscape.design/components/property-filter/) for typed filters; add `Pagination` and [CollectionPreferences](https://cloudscape.design/components/collection-preferences/) where useful. |
+| Collection | [Table](https://cloudscape.design/components/table/) with a stable `trackBy` ID and a real link in the identity column. Use `TextFilter` for simple search or [PropertyFilter](https://cloudscape.design/components/property-filter/) for typed filters. Give every table a visible **Rows per page** `Select` alongside `Pagination`. Render the selector independently of the page count. Use [CollectionPreferences](https://cloudscape.design/components/collection-preferences/) for other preferences as needed. |
 | Preview and detail | Use [`SplitPanel`](https://cloudscape.design/components/split-panel/) in the layout for in-context inspection. Use `ContentLayout`, `Header`, and `KeyValuePairs` on the detail route. Use [Tabs](https://cloudscape.design/components/tabs/) for peer panels of the same record. Give icon controls and split panel controls accessible names. |
 | Appearance | Set the saved workspace density with [`applyDensity`](https://cloudscape.design/get-started/for-developers/global-styles/) from `@cloudscape-design/global-styles`. Use [supported theming](https://cloudscape.design/foundation/visual-foundation/theming/) and tokens rather than styling internal component markup or generated classes. |
 
@@ -74,6 +74,10 @@ Give `SpaceBetween` the peers it should separate. A single fragment wrapping bot
 ```
 
 Use a nested group for a tighter relationship, not a fragment around all peers. Check computed edges of the rendered sections in both densities, including conditional children. Do not hard-code a pixel adjustment for one density.
+
+### Inset nested sections
+
+`SpaceBetween` separates siblings, not a child from its parent. For a bordered tab group inside a card, use the card's content padding or wrap the group in a padded `Box` if the card body is flush. Do not apply both. Padding the tab contents alone leaves the tab group's outer border touching the card.
 
 ### Compare spacing between peer cards
 

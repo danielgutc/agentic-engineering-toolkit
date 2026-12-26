@@ -99,6 +99,8 @@ Skill entrypoints stay focused. Conditional detail, such as strategic versus tac
 
 Use `$enterprise-ui-design` for table-first consoles with collapsible icon-led navigation and multiple paths through related records. Preview from the row, navigate through record links rather than extra buttons, and reserve checkboxes for batch actions. Match the heights of single-line inputs and adjacent actions. Where the workflow needs a workspace shell, use an explicit context picker, independently resizable panes with matching toggles, and narrow-screen overlays instead of forced splits. Keep long sidebars in one scroll area and add secondary location text to distinguish similar destinations. The skill adapts to the approved stack without requiring a migration.
 
+Every table, including an empty or single-page table inside a tab, must show a **Rows per page** selector. At every nesting level, leave visible space between a bordered section and its parent. The [nested table comparison](.agents/skills/enterprise-ui-design/references/visual-examples/nested-tables.svg) shows why padding the contents alone does not count.
+
 When a brief includes positive and negative visual examples, the skill asks the reviewer to check the distinguishing relationship on both examples and on the rendered candidate. The [toolbar visual regression](scripts/tests/README.md#toolbar-visual-regression) demonstrates this without a backend.
 
 The [enterprise UI skill](.agents/skills/enterprise-ui-design/SKILL.md#default-visual-theme) ships an opt-in Cloudscape theme module and a companion stylesheet for app-owned surfaces. Installing the skill does not style an application. Use the preset only where the approved target and project theme leave choices open.
