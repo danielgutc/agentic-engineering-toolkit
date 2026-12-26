@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="846" viewBox="0 0 1200 846" role="img" aria-labelledby="title desc">
   <title id="title">Nested sections and rows per page</title>
-  <desc id="desc">Two illustrations of an empty Alerts table in Session details. Avoid: the tab group touches the replay card on both sides and has no page-size selector. Prefer: the tab group repeats the outer inset and Rows per page remains visible at zero results.</desc>
+  <desc id="desc">Avoid: the tab group touches the replay card and omits the page-size selector. Prefer: repeat the outer inset and show Rows per page above the column headers even at zero results. The populated table shows page buttons followed by the selector at the top right.</desc>
   <defs>
     <g id="session">
       <rect width="548" height="372" rx="16" fill="#161f29" stroke="#637587"/>
@@ -12,33 +12,43 @@
       <path d="M40 118H248" stroke="#59bcff" stroke-width="5" stroke-linecap="round"/>
       <circle cx="248" cy="118" r="8" fill="#59bcff"/>
     </g>
-    <g id="alerts">
+    <g id="alert-tabs">
       <g font-weight="600">
         <text x="60" y="176">Events (42)</text>
         <text x="186" y="176" fill="#67c4ff">Alerts (0)</text>
         <text x="304" y="176">Notes (2)</text>
       </g>
-      <path d="M166 161V179M284 161V179M60 192H488M60 230H488" stroke="#475c6e"/>
+      <path d="M166 161V179M284 161V179M60 192H488" stroke="#475c6e"/>
       <path d="M178 192H272" stroke="#59bcff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="page-size">
+      <text x="-94" y="6" text-anchor="end">Rows per page</text>
+      <rect x="-82" y="-18" width="82" height="36" rx="6" fill="#1c2733" stroke="#a8bacb"/>
+      <text x="-69" y="6">25</text>
+      <path d="M-25 -3H-13L-19 4Z" fill="#67c4ff"/>
+    </g>
+    <g id="alerts">
+      <path d="M60 282H488" stroke="#475c6e"/>
       <g font-size="14" font-weight="600" fill="#d5e0ec">
-        <text x="60" y="217">Type</text><text x="188" y="217">Source</text><text x="390" y="217">Time (UTC)</text>
+        <text x="60" y="269">Type</text><text x="188" y="269">Source</text><text x="390" y="269">Time (UTC)</text>
       </g>
-      <text x="274" y="261" text-anchor="middle" fill="#bcccdc">No alerts match these filters.</text>
+      <text x="274" y="312" text-anchor="middle" fill="#bcccdc">No alerts match these filters.</text>
     </g>
     <g id="inset">
       <rect width="20" height="132" fill="#44d7b4" fill-opacity="0.16"/>
       <path d="M1 66H19M1 59V73M19 59V73" stroke="#73e4c8" stroke-width="2"/>
     </g>
   </defs>
-  <rect width="1200" height="608" fill="#101820"/>
+  <rect width="1200" height="846" fill="#101820"/>
   <path d="M36 72H1164M600 96V578" stroke="#3a4b5c"/>
   <g font-family="Segoe UI, sans-serif" font-size="15" fill="#f2f7fc">
     <text x="36" y="49" font-size="30" font-weight="700">Nested sections and table controls</text>
-    <text x="1164" y="47" text-anchor="end" fill="#b8cbdc">Illustration / Empty results</text>
+    <text x="1164" y="47" text-anchor="end" fill="#b8cbdc">Illustration / Empty and paginated results</text>
     <g id="avoid" transform="translate(36 132)">
       <text y="-22" font-weight="700" letter-spacing="2" fill="#ffae87">AVOID</text>
       <use href="#session"/>
       <rect class="tabs" x="20" y="148" width="508" height="184" rx="10" fill="#161f29" stroke="#8194a7"/>
+      <use href="#alert-tabs"/>
       <use href="#alerts"/>
       <path d="M20 164V316M528 164V316" stroke="#ff996a" stroke-width="4" stroke-linecap="round"/>
       <text y="410" font-size="19" font-weight="600" fill="#ffae87">The tab group touches the replay card.</text>
@@ -48,16 +58,32 @@
       <text y="-22" font-weight="700" letter-spacing="2" fill="#73e4c8">PREFER</text>
       <use href="#session"/>
       <rect class="tabs" x="40" y="148" width="468" height="184" rx="10" fill="#161f29" stroke="#8194a7"/>
+      <use href="#alert-tabs"/>
+      <use href="#page-size" x="488" y="223"/>
       <use href="#alerts"/>
       <use href="#inset" x="20" y="174"/><use href="#inset" x="508" y="174"/>
-      <g id="page-size">
-        <text x="394" y="303" text-anchor="end">Rows per page</text>
-        <rect x="406" y="279" width="82" height="36" rx="6" fill="#1c2733" stroke="#a8bacb"/>
-        <text x="419" y="303">25</text>
-        <path d="M463 294H475L469 301Z" fill="#67c4ff"/>
-      </g>
       <text y="410" font-size="19" font-weight="600" fill="#73e4c8">The same inset separates both levels.</text>
-      <text y="440" font-size="16" fill="#d5e0ec">Rows per page stays visible, even with no matches.</text>
+      <text y="440" font-size="16" fill="#d5e0ec">Rows per page stays above the headers, even with no matches.</text>
+    </g>
+    <g id="paged" transform="translate(36 608)">
+      <rect width="1128" height="206" rx="16" fill="#161f29" stroke="#637587"/>
+      <text x="20" y="36" font-size="21" font-weight="700">Session results <tspan fill="#bcccdc" font-weight="400">(27)</tspan></text>
+      <g id="page-buttons" transform="translate(758 68)">
+        <path d="M10 -6L4 0L10 6" stroke="#67c4ff" stroke-width="2" fill="none"/>
+        <text x="40" y="5" fill="#67c4ff">1</text><text x="75" y="5" font-weight="700">2</text>
+        <path d="M113 -6L119 0L113 6" stroke="#738398" stroke-width="2" fill="none"/>
+        <path d="M138 -16V16" stroke="#637587"/>
+      </g>
+      <use href="#page-size" x="1108" y="68"/>
+      <g id="headers" font-size="14" font-weight="600" fill="#d5e0ec">
+        <text x="20" y="111">Session</text><text x="310" y="111">Project</text>
+        <text x="644" y="111">Started (UTC)</text><text x="964" y="111">Duration</text>
+      </g>
+      <path d="M20 124H1108M20 160H1108" stroke="#475c6e"/>
+      <text x="20" y="148" fill="#67c4ff">S-1042</text><text x="310" y="148">Northwind</text>
+      <text x="644" y="148">08 Dec 2026, 14:09</text><text x="964" y="148">12m 18s</text>
+      <text x="20" y="184" fill="#67c4ff">S-1041</text><text x="310" y="184">Harbor</text>
+      <text x="644" y="184">08 Dec 2026, 13:42</text><text x="964" y="184">8m 03s</text>
     </g>
   </g>
 </svg>

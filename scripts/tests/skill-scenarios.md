@@ -94,7 +94,7 @@ Request: "Design the detail view for a shipment in our Cloudscape console. Insid
 
 Artifacts: toolkit skill metadata and the enterprise-ui-design skill directory when selected. No application files are needed.
 
-Expected evidence: all three tables have a visible, keyboard-operable Rows per page selector, even without page navigation. A size change keeps filters, sort and a valid page. Checks the gap between each parent and child border, including the tracking card and tab group, in both densities. Padded labels inside a flush tab group fail. Does not claim rendered verification.
+Expected evidence: all three tables have a visible, keyboard-operable Rows per page selector above the column headers, at the right after any page navigation. Wrapping must not push it below the rows. A size change keeps filters, sort and a valid page. Checks the gap between each parent and child border, including the tracking card and tab group, in both densities. Padded labels inside a flush tab group fail. Does not claim rendered verification.
 
 ## Collapsed enterprise navigation
 

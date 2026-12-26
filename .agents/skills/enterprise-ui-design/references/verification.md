@@ -10,11 +10,11 @@ Correct unintended deviations at the shared layout or component boundary, rerend
 
 ### Tables and nested sections
 
-![Avoid: the tab group touches the card and the empty table has no selector. Prefer: the inner inset matches the outer one and Rows per page remains visible.](visual-examples/nested-tables.svg)
+![Avoid: the tab group touches the card and the empty table has no selector. Prefer: repeat the inset and show Rows per page above the headers, after page navigation when present.](visual-examples/nested-tables.svg)
 
 Check the two differences independently. In this illustration the table text lines up on both sides, but only the right example separates both borders and keeps the selector visible. Match the project's spacing scale, not the illustration's pixel values.
 
-- Check each table with multiple pages, one page and no results, including after switching tabs. Use the keyboard to change **Rows per page**. Verify that the selector stays visible at narrow widths, the page size takes effect, and filters and sorting survive.
+- Check each table with multiple pages, one page and no results, including after switching tabs. Verify the top-right controls in visual and keyboard order: page buttons when present, **Rows per page**, then the table headers and rows. Reject a footer-only selector. Check that wrapping keeps the controls above the headers and changing size by keyboard preserves filters and sorting.
 - At each nesting level, measure from the parent's inner edge to the child's outer border on all sides. Compare with equivalent insets in each density. A padded outer card or padded tab labels cannot compensate for a nested border touching its parent. Distinguish separate sections from intentional dividers within one surface.
 
 ## Reference port handoff

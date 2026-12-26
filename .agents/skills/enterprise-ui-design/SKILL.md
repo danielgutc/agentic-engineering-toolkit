@@ -59,7 +59,7 @@ Compare this rendered state with the opened target at matching widths. Correct d
 5. **Put detail next to the context it explains.** Prefer a bottom preview, with tabs if useful, when operators need the table's width to compare rows. Prefer a closable, resizable right-hand inspector when they need details while keeping a diagram, timeline, or other work surface in view. Keep the work surface usable while resizing and use a labeled overlay when it cannot fit beside the work. Use the full record page for deeper work and record-wide actions.
 6. Preserve the operator's place. Restore filters, sort, page or cursor, and scroll position on return to the collection. Focus the origin control after its row renders; if the row is gone, keep valid list state and focus a meaningful fallback. Keep shareable query state separate from transient scroll, focus, preview, and selection. Keep sensitive filter values out of URLs.
 
-**Every table must show a Rows per page selector.** Keep it visible and keyboard-operable in tabs, previews and detail sections, even with one page or no results. Only the page navigation buttons may disappear. Follow the [page-size behavior](references/patterns.md#collections-and-drill-down) when the size changes.
+**Every table must show a Rows per page selector above the column headers.** Place it at the top right, after page navigation, never below the rows. Keep it visible and keyboard-operable in tabs, previews and detail sections, even with one page or no results. Only the page buttons may disappear. Follow the [page-size behavior](references/patterns.md#collections-and-drill-down) when the size changes.
 
 ## Visual defaults
 
