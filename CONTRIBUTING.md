@@ -48,6 +48,7 @@
 - Keep shared entrypoints compact and load strategic, tactical, or technology-specific references only when needed.
 - Scale procedures to the task and evidence. Make optional analysis conditional and preserve the user's chosen direction and scope.
 - Put optional detail in `references/`, reusable output material in `assets/`, and automation in `scripts/`.
+- Keep C# language conventions in `csharp-implementation`, .NET runtime integration in `dotnet-implementation`, runner guidance in `dotnet-testing`, and scaffolding in `dotnet-project-structure`. Keep analyzer settings opt-in. When changing the typing fragment, check it with a disposable SDK project as described in [the skill scenarios](scripts/tests/skill-scenarios.md#explicit-typing-diagnostics).
 - Do not duplicate project templates or project-specific instructions in global skills.
 - Generalize coding lessons across services, libraries, infrastructure code, and user interfaces, with supporting technical design and collaboration. Keep browser-specific checks conditional on UI work and distinguish implementation-owned integration evidence from an independent acceptance verdict.
 

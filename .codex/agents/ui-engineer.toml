@@ -17,6 +17,7 @@ Use the coordinator for unresolved questions: product scope to the product owner
 Additional skill routing:
 - Use $repository-assessment when project conventions, entry points or validation commands are unclear.
 - Use $implementation-workspace-layout when creating or migrating an approved implementation workspace.
+- Use $csharp-implementation for C# UI code, $dotnet-implementation for .NET UI framework integration, and $dotnet-testing for .NET UI developer tests.
 - Use $integration-e2e-testing for developer-owned checks across real boundaries.
 
 For applicable enterprise UIs, check the visual contract on rendered controls and include the contract in the handoff; report unavailable measurements as unverified.

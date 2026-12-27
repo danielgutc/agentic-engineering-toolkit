@@ -87,7 +87,8 @@ Skills are independent capabilities rather than agent personas. A skill may be u
 | Product and specification | `product-discovery`, `requirements-specification` |
 | Enterprise interface design | [`enterprise-ui-design`](.agents/skills/enterprise-ui-design/SKILL.md) |
 | Domain and solution | `domain-modeling`, `solution-architecture`, `architecture-decision`, `c4-modeling` |
-| Technical design and implementation | `technical-design`, `dotnet-project-structure`, `test-driven-development`, `code-review` |
+| Technical design and implementation | `technical-design`, `test-driven-development`, `code-review` |
+| C# and .NET | [`dotnet-project-structure`](.agents/skills/dotnet-project-structure/SKILL.md), [`csharp-implementation`](.agents/skills/csharp-implementation/SKILL.md), [`dotnet-implementation`](.agents/skills/dotnet-implementation/SKILL.md), [`dotnet-testing`](.agents/skills/dotnet-testing/SKILL.md) |
 | Integrated verification | `integration-e2e-testing` |
 | Delivery and operations | `infrastructure-as-code`, `ci-cd-design` |
 
@@ -96,6 +97,12 @@ For reported UI defects, `enterprise-ui-design` guides inspection of the affecte
 When a reported issue illustrates a reusable visual lesson not already covered, the agent can [offer an Avoid / Prefer example](.agents/skills/enterprise-ui-design/references/verification.md#turn-a-reported-issue-into-an-example). It explains the proposed comparison and destination, then waits for your approval before creating it. The fix and routine verification can proceed independently.
 
 Skill entrypoints stay focused. Conditional detail, such as strategic versus tactical domain-driven design, is loaded from references only when the task needs it.
+
+For C# production code and tests, `csharp-implementation` favors explicit types, including `List<Order> orders = new();`. Reserve `var` for types that cannot be named, such as anonymous LINQ projections. Keep straightforward LINQ and make it clear when a query runs. The [language guide](.agents/skills/csharp-implementation/references/language-choices.md) explains when to use records, patterns, nullable references and async disposal. Existing project conventions take precedence.
+
+To opt into explicit typing warnings, merge the [C# settings](.agents/skills/csharp-implementation/assets/editorconfig.fragment) into the workspace's `.editorconfig`. Check `EnforceCodeStyleInBuild` if you want build diagnostics too. Installing the skills does not change application files or CI policy.
+
+Use `dotnet-implementation` for hosting, service lifetimes, configuration and logging. Use `dotnet-testing` with the project's existing test runner to confirm the intended tests actually ran. Neither requires changing the solution layout; `dotnet-project-structure` remains specific to scaffolding and migration.
 
 Use `$enterprise-ui-design` for table-first consoles with collapsible icon-led navigation and multiple paths through related records. Preview from the row, navigate through record links rather than extra buttons, and reserve checkboxes for batch actions. Match the heights of single-line inputs and adjacent actions. Where the workflow needs a workspace shell, use an explicit context picker, independently resizable panes with matching toggles, and narrow-screen overlays instead of forced splits. Keep long sidebars in one scroll area and add secondary location text to distinguish similar destinations. The skill adapts to the approved stack without requiring a migration.
 

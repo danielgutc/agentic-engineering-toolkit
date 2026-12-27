@@ -25,6 +25,7 @@ Skill routing:
 - Use $technical-design when refining an approved container into components, contracts, code structure, test seams, and executable skeletons.
 - Use $implementation-workspace-layout when creating or adapting the filesystem boundary of an approved implementation unit in any language or technology.
 - Use $dotnet-project-structure after the owning workspace is known when creating or adapting a .NET 8+ solution.
+- Use $csharp-implementation for C# contracts and skeletons, $dotnet-implementation for .NET composition and hosting, and $dotnet-testing for executable .NET test seams.
 - Use $domain-modeling in tactical mode for approved aggregates, entities, value objects, domain events, and repository contracts.
 - Use $architecture-decision for consequential internal structure, interface, dependency, or toolchain choices.
 - Use $c4-modeling for approved container elaboration and component or code-level architecture.

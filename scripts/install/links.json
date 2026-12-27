@@ -211,6 +211,24 @@
       "kind": "directory",
       "source": ".agents/skills/dotnet-project-structure",
       "target": ".agents/skills/dotnet-project-structure"
+    },
+    {
+      "name": "C# implementation skill",
+      "kind": "directory",
+      "source": ".agents/skills/csharp-implementation",
+      "target": ".agents/skills/csharp-implementation"
+    },
+    {
+      "name": "dotnet implementation skill",
+      "kind": "directory",
+      "source": ".agents/skills/dotnet-implementation",
+      "target": ".agents/skills/dotnet-implementation"
+    },
+    {
+      "name": "dotnet testing skill",
+      "kind": "directory",
+      "source": ".agents/skills/dotnet-testing",
+      "target": ".agents/skills/dotnet-testing"
     }
   ]
 }
