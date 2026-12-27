@@ -26,7 +26,7 @@ $expectedAgents = [ordered]@{
         Model = 'gpt-6.2-sol'
         ReasoningEffort = 'medium'
         Sandbox = 'workspace-write'
-        Skills = @('repository-assessment', 'enterprise-ui-design', 'test-driven-development', 'integration-e2e-testing', 'implementation-workspace-layout')
+        Skills = @('repository-assessment', 'enterprise-ui-design', 'test-driven-development', 'integration-e2e-testing', 'implementation-workspace-layout', 'csharp-implementation', 'dotnet-implementation', 'dotnet-testing')
     }
     'solutions-architect.toml' = @{
         Name = 'solutions_architect'
@@ -40,14 +40,14 @@ $expectedAgents = [ordered]@{
         Model = 'gpt-6.2-sol'
         ReasoningEffort = 'high'
         Sandbox = 'workspace-write'
-        Skills = @('repository-assessment', 'technical-design', 'implementation-workspace-layout', 'dotnet-project-structure', 'domain-modeling', 'architecture-decision', 'c4-modeling', 'test-driven-development')
+        Skills = @('repository-assessment', 'technical-design', 'implementation-workspace-layout', 'dotnet-project-structure', 'csharp-implementation', 'dotnet-implementation', 'dotnet-testing', 'domain-modeling', 'architecture-decision', 'c4-modeling', 'test-driven-development')
     }
     'software-engineer.toml' = @{
         Name = 'software_engineer'
         Model = 'gpt-6.1-terra'
         ReasoningEffort = 'high'
         Sandbox = 'workspace-write'
-        Skills = @('repository-assessment', 'implementation-workspace-layout', 'dotnet-project-structure', 'test-driven-development', 'code-review')
+        Skills = @('repository-assessment', 'implementation-workspace-layout', 'dotnet-project-structure', 'csharp-implementation', 'dotnet-implementation', 'dotnet-testing', 'test-driven-development', 'code-review')
     }
     'infrastructure-engineer.toml' = @{
         Name = 'infrastructure_engineer'
@@ -61,7 +61,7 @@ $expectedAgents = [ordered]@{
         Model = 'gpt-6.1-terra'
         ReasoningEffort = 'high'
         Sandbox = 'workspace-write'
-        Skills = @('repository-assessment', 'implementation-workspace-layout', 'integration-e2e-testing', 'enterprise-ui-design', 'code-review')
+        Skills = @('repository-assessment', 'implementation-workspace-layout', 'integration-e2e-testing', 'dotnet-testing', 'csharp-implementation', 'enterprise-ui-design', 'code-review')
     }
 }
 

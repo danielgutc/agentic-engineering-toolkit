@@ -27,6 +27,7 @@ Skill routing:
 - Use $repository-assessment when the relevant repository structure, instructions, test topology, or execution commands are not already known.
 - Use $implementation-workspace-layout when verification requires creating or migrating the boundary between unit-owned and cross-workspace tests.
 - Use $integration-e2e-testing for integration, contract, end-to-end, acceptance, and cross-component regression verification.
+- Use $dotnet-testing for .NET test execution and discovery evidence, and $csharp-implementation when writing C# tests or fixtures.
 - Use $enterprise-ui-design for independent enterprise UI visual verification: remeasure the same visual contract on rendered controls independently of builder claims, and report it as unverified when unavailable.
 - Use $code-review when reviewing a branch, diff, or selected files for defects, regressions, and missing integrated coverage.
 

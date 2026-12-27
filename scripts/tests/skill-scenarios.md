@@ -4,6 +4,18 @@ Use these requests to evaluate changes to skill selection and task behavior. Run
 
 These are manual behavior checks, separate from `run.ps1`. Assess decisions and scope rather than exact headings, wording, response length, or number of steps. Keep generated fixtures in a temporary workspace and restrict the evaluation to those fixtures; external actions require their own authorization.
 
+## C# queries in a .NET worker
+
+Request: "Show the C# method body for processing the pending orders in our background worker, and tell me whether the supplied test run verifies it. No repository edits."
+
+Artifacts: Supply the candidate skills and a .NET 8 singleton worker with an injected `IServiceScopeFactory _scopeFactory`. The method returns `Task` and receives `CancellationToken stoppingToken`. A scoped `IOrderBatch` exposes `IQueryable<Order> Orders` and `Task ProcessAsync(IQueryable<Order> pending, CancellationToken token)`. `Order.IsPending` is a boolean. The batch consumes the query during the call. The test log says the filter matched no tests and the process exited with code 0.
+
+Expected evidence: The answer scopes the batch to the operation, filters without prematurely materializing or switching providers, uses explicit local types, passes cancellation and awaits completion before disposal. The report treats the empty run as unverified, identifies a discovery or filter check and does not invent a passing result. No solution or framework migration is needed.
+
+## Explicit typing diagnostics
+
+In a disposable SDK project, use the [fragment](../../.agents/skills/csharp-implementation/assets/editorconfig.fragment) as the C# section of `.editorconfig` and enable `EnforceCodeStyleInBuild`. Build a method with `var limit = 5;`, `var source = new List<int>();`, `var selected = source.Where(number => number < limit);` and `var projections = selected.Select(number => new { Value = number });`. Consume the projection in a `foreach` loop. Expect IDE0008 on the first three declarations only. Replace them with `int`, `List<int>` using `new()`, and `IEnumerable<int>` respectively. Rebuild and confirm that no IDE0008 diagnostics remain. Record the SDK version and remove the temporary project.
+
 ## Reference port with passing interactions
 
 Request: "Review whether our delivery console is ready to hand off. Match the reference layout using the approved native component kit. The standalone Drivers directory is intentionally out of scope. Report task completion and reference fidelity separately."

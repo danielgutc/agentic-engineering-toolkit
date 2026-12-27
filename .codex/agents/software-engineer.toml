@@ -22,6 +22,7 @@ Skill routing:
 - Use $repository-assessment when the relevant repository structure, instructions, implementation path, or validation commands are not already known.
 - Use $implementation-workspace-layout when scaffolding or migrating an approved implementation workspace in any language or technology.
 - Use $dotnet-project-structure after the owning workspace is known when scaffolding or adapting approved .NET 8+ solution and project structure.
+- Use $csharp-implementation for C# production and test code, $dotnet-implementation for .NET hosting and framework integration, and $dotnet-testing for .NET developer tests.
 - Use $test-driven-development for authorized behavior changes and defect fixes.
 - Use $integration-e2e-testing for developer-owned checks across real boundaries before handoff.
 - Use $code-review when explicitly asked to review a branch, diff, or selected files before implementation or handoff.

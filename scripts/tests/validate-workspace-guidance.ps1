@@ -8,6 +8,7 @@ $repositoryRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'
 $assetRoot = Join-Path $repositoryRoot '.agents/skills/dotnet-project-structure/assets'
 $propsPath = Join-Path $assetRoot 'Directory.Build.props'
 $ignorePath = Join-Path $assetRoot 'gitignore.fragment'
+$stylePath = Join-Path $repositoryRoot '.agents/skills/csharp-implementation/assets/editorconfig.fragment'
 
 [xml] $props = Get-Content -LiteralPath $propsPath -Raw
 $propertyGroups = @($props.Project.PropertyGroup)
@@ -33,8 +34,29 @@ if ($ignoreRules.Count -ne 1 -or $ignoreRules[0] -cne '/artifacts/') {
     $errors.Add('The workspace-local gitignore fragment must contain only the anchored /artifacts/ rule.')
 }
 
+$styleRules = @(
+    Get-Content -LiteralPath $stylePath |
+        ForEach-Object { $_.Trim() } |
+        Where-Object { $_ -and $_ -notmatch '^[#;]' }
+)
+if ($styleRules.Count -eq 0 -or $styleRules[0] -ne '[*.cs]' -or @($styleRules -match '^\[').Count -ne 1 -or $styleRules -match '^root\s*=') {
+    $errors.Add('The explicit typing fragment must be scoped to C# files without overriding EditorConfig inheritance.')
+}
+$expectedSettings = @{
+    'csharp_style_var_for_built_in_types' = 'false'
+    'csharp_style_var_when_type_is_apparent' = 'false'
+    'csharp_style_var_elsewhere' = 'false'
+    'dotnet_diagnostic.IDE0008.severity' = 'warning'
+}
+foreach ($key in $expectedSettings.Keys) {
+    $values = @($styleRules -match ('^' + [regex]::Escape($key) + '\s*=') -replace '^[^=]+=\s*', '')
+    if ($values.Count -ne 1 -or $values[0] -ne $expectedSettings[$key]) {
+        $errors.Add("The C# fragment must set $key to $($expectedSettings[$key]) exactly once.")
+    }
+}
+
 if ($errors.Count -gt 0) {
     throw "Workspace guidance validation failed:`n- $($errors -join "`n- ")"
 }
 
-Write-Host 'Validated workspace-scoped .NET artifact guidance.'
+Write-Host 'Validated workspace-scoped .NET artifacts and C# explicit typing settings.'
