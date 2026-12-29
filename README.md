@@ -128,6 +128,8 @@ An implementation workspace is an approved unit's owned build, test, documentati
 
 Follow explicit repository instructions and preserve established layouts unless migration is requested. Otherwise, a single implementation unit uses the repository root as its workspace, with production source in `src/`, developer tests in `tests/`, and generated output in ignored `artifacts/` where those names fit the ecosystem. No `code/` wrapper is needed. Several independent units use `code/<unit>/`, each with its technology-native layout. Keep unit-local developer tests distinct from repository-level tests of the assembled system.
 
+For a new full-stack application with separate backend and frontend sources and one release, [implementation-workspace-layout](.agents/skills/implementation-workspace-layout/SKILL.md) prefers `src/backend/` and `src/frontend/` in one workspace. Follow explicit project choices and framework conventions. Keep existing layouts unless a migration is requested. Use lowercase `poc/` at repository level for retained experiments and exclude them from production packages.
+
 Codex discovers user-level skills under `~/.agents/skills` and user-level custom agents under `~/.codex/agents`.
 
 ## Install
