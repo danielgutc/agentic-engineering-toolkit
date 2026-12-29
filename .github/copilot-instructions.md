@@ -31,6 +31,10 @@ The coordinator assigns work and maintains one ownership map; specialists may pr
 
 Define completion criteria before execution. Implementation owners perform relevant real-boundary checks; browser smoke checks apply when the change has a UI. Independent acceptance remains a separate verdict. Run focused verification and required checks, repeat them only after relevant changes, failures, or unresolved concerns, and return the concrete result once completion criteria pass.
 
+For work governed by skills, identify every applicable mandatory rule before implementation. In the existing handoff, pin its source and revision, the observable check, required evidence and responsible reviewer. Carry the same set into independent review. An omitted or stale result is Unverified. A Failed or Unverified obligation blocks completion of the affected scope. Only Passed with current evidence or Exempted by an explicit, scoped owner decision clears it. Check the full plan independently of submitted results. In file projects use the obligation check in the integration-e2e-testing skill or an equivalent project check. When a project explicitly delegates that activity, require the same outcomes from its designated authority. Avoid duplicate records.
+
+For enterprise UI work, include the enterprise-ui-design visual contract in both implementation and independent verification. Require a reproducible browser check on populated screens and separate visual and functional verdicts. If visual evidence is missing, keep visual conformance Unverified even when functional tests pass.
+
 Keep lightweight awareness of elapsed time, handoff waiting, and integration rework. Adjust sequencing or task boundaries when these reveal a delay. Reuse the existing task record or conversation; scale coordination and documentation to the work rather than requiring a separate tracking artifact.
 
 ## Workspace hygiene

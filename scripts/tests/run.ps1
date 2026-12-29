@@ -22,4 +22,10 @@ foreach ($check in $checks) {
     & (Join-Path $PSScriptRoot $check)
 }
 
+Write-Host 'Running mandatory obligation checks'
+$python = Get-Command python, python3 -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $python) { throw 'Python 3 is required for the mandatory obligation checks.' }
+& $python.Source -B (Join-Path $PSScriptRoot 'validate-obligations.py')
+if ($LASTEXITCODE -ne 0) { throw 'Mandatory obligation checks failed.' }
+
 Write-Host 'All toolkit validation checks passed.'

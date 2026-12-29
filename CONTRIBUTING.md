@@ -1,5 +1,9 @@
 # Toolkit Maintenance
 
+## Mandatory rule changes
+
+Identify the observable result, scope and evidence needed for each mandatory rule. Include positive and negative examples. Run the normal validation suite with Python 3 available. Preserve the same handoff outcomes with and without optional coordination. A browser checker fixture validates the checker itself. Verify each product with its own rendered browser tests.
+
 ## Purpose
 
 - Maintain this repository as a reusable, project-neutral Codex and GitHub Copilot toolkit.

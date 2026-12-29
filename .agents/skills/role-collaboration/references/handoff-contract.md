@@ -4,6 +4,8 @@ Use this contract only while the module is enabled. Keep handoffs concise enough
 
 For delegated coding work, put owned files or artifacts in Approved scope, stable inputs in Relevant artifact summary, and completion evidence plus an integration checkpoint in Exact deliverable. A checkpoint may be a narrow real-boundary check or a review of an executable slice. The coordinator maintains the ownership map and watches handoff delays and integration rework in the existing task record; no separate tracking document is required.
 
+In Exact deliverable, identify applicable mandatory skill rules, their revision, observable checks and evidence owners. Use Evidence to return each result for this revision or link the authoritative result. The coordinator reconciles the complete plan even when a specialist answered. Failed or Unverified checks block affected completion unless the owner explicitly exempts that obligation for this scope and revision. Keep these outcomes separate from protocol status.
+
 ```text
 ROLE HANDOFF
 Request ID: <stable identifier>

@@ -8,6 +8,46 @@ Use the smallest representative journey that exercises the design risk. Check th
 
 Correct unintended deviations at the shared layout or component boundary, rerender the failed state and inspect an affected sibling before propagating the pattern. Do not compensate for broken grouping with scattered margins. Report observed results, deliberate departures and unverified checks separately. If only designing, provide these as acceptance checks, not passing results.
 
+## Executable browser contract
+
+Use the existing project runner and browser setup. When a table is in scope, adapt [ui-contract.mjs](../assets/ui-contract.mjs) and its [passing and failing fixtures](../assets/ui-contract.check.mjs) into the project's browser tests, or extend an equivalent local check. Keep the tests runnable from a clean checkout without the skill directory. Do not overwrite a local adaptation. With Playwright and Node, run `node --test ui-contract.check.mjs` from the copied directory (set `UI_BROWSER_CHANNEL` for an installed channel). This tests the checker, **not the application**. For Robot Framework or another existing stack, implement the same assertions in its native keywords or fixtures; do not install a second framework solely for this check.
+
+### Project adapter
+
+Keep selectors, expected names, translated labels, spacing tokens, authorized exceptions and data setup outside the checker. Use stable kit selectors or test hooks, not generated class hashes. Example inside an existing Playwright journey, after sign-in and fixture setup:
+
+```js
+import { auditUi } from "./ui-contract.mjs";
+
+const kit = {
+  collection: "[data-collection]",
+  toolbar: "[data-paging]",
+  navigation: "[data-pages]",
+  size: "[data-page-size]",
+};
+
+await page.getByRole("tab", { name: "Orders" }).click();
+await page.getByRole("table", { name: "Orders" }).waitFor();
+const result = await auditUi(page, {
+  state: "Customer details / Orders / desktop",
+  expectedTables: ["Orders", "Returns"],
+  selectors: kit,
+  pageSizeLabel: "Rows per page",
+  maxEndInset: 24,
+});
+console.log(result);
+```
+
+- Wait for every expected collection and its data, empty or error state to settle before calling. The audit checks the current document, not unopened tabs, other frames, shadow roots or unvisited routes. Visit each affected state explicitly. Use a frame or equivalent local helper where needed. A view with no tables needs its own positive assertions, not a passing empty table scan.
+- The default scan includes visible native tables and ARIA tables, grids and treegrids. Keep this discovery independent of toolbar presence. `expectedTables` is a minimum inventory, not an allowlist; repeat a name for two instances. Use a visible caption, `aria-label` or `aria-labelledby`. Each collection needs its own wrapper, pagination toolbar and real size trigger. The optional `maxEndInset` measures the right edge in CSS pixels; set it from the approved layout for that state, not the example value. Adapt geometry for right-to-left layouts. Check that the document does not scroll sideways; wide content may scroll inside its own table.
+- If a verified empty or single-page state intentionally hides navigation, set `singlePageTables: ["Returns"]` **only in that state**. The selector remains required. For an explicit project requirement overriding pagination, use a per-call `exceptions` entry with an exact `table` name and a nonempty `reason` referencing that requirement. Never infer an exemption from small sample data, a failed test or a missing control. Unmatched and ambiguous exceptions fail. Report `skipped` with reasons, not as verified tables. Exceptions cannot suppress missing expected tables or page overflow.
+
+### Behavior and evidence
+
+1. Cover multiple pages, one page and zero matches. Verify a later page by row identity. Tab from navigation into the size control, change it by keyboard, and assert the resulting rows or server request, valid page, retained filter and sort, and focus. Revisit tabs and expand embedded sections. Do not make a generic crawler click arbitrary buttons or submit real operations.
+2. Extend the journey with relevant checks beyond pagination: focus return after closing a preview, selection and scroll restoration, sibling gaps and nested insets in each density, toolbar alignment, and narrow reflow. Use approved project values. Verify that a deliberately broken fixture fails for the intended reason and the corrected one passes. A visible, focusable trigger alone does not establish keyboard behavior or accessibility.
+3. Give the app check a repeatable, nonzero-on-failure command. Use the existing verification pipeline where authorized. Distinguish a local command from required CI. Run the app checks and inspect representative screenshots at matching states; report the tested states, known exclusions and unverified areas. Do not replace whole-screen review or task checks with geometry assertions. If the browser or test harness is unavailable, state the gap rather than claiming a pass.
+
 ### Tables and nested sections
 
 ![Avoid: the tab group touches the card and the empty table has no selector. Prefer: repeat the inset and show Rows per page above the headers, after page navigation when present.](visual-examples/nested-tables.svg)

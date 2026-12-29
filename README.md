@@ -8,6 +8,10 @@ The toolkit separates three concerns:
 - Skills define how a repeatable engineering task is performed.
 - Project repositories define what must be built and which local rules apply.
 
+## Completion evidence
+
+Plan applicable mandatory skill checks before work and report results against the same revision. Failed or Unverified items block the affected handoff. Explicit project-owner exemptions are scoped and recorded. See the [standalone file validator](.agents/skills/integration-e2e-testing/references/obligations.md). A project that designates an enforcement service keeps results there. UI changes require both functional and rendered visual evidence.
+
 ## Repository layout
 
 ```text
