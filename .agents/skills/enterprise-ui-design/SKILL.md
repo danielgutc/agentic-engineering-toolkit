@@ -5,9 +5,11 @@ description: Design, build, refine, migrate or visually verify enterprise web in
 
 # Enterprise UI Design
 
-Help operators find a record, inspect it, follow a relationship, and resume work without losing their place. Use Cloudscape as the design foundation. Use its React kit when the project already uses it, explicitly chooses it, or delegates kit selection for a new React console. In an established stack, adapt the patterns to existing components unless a migration is approved.
+Help operators find a record, inspect it, follow a relationship, and resume work without losing their place. For a new enterprise UI, default to React, TypeScript, and Cloudscape unless an explicit project decision or user choice selects another stack. A backend stack alone does not establish an existing UI. For an existing UI, use its established stack and components; migration requires approval. Use Cloudscape as a design foundation when adapting patterns to another approved stack.
 
 Apply Langfuse's peek-in-place workflow and LiteLLM's approach to making room for the work without hiding primary navigation. Borrow these behaviors, not their dependencies or pixel values.
+
+At implementation handoff, record evidence of the actual React, TypeScript, and Cloudscape dependencies and the applied theme, or identify the approved alternative and its evidence. Give this evidence and the visual contract to the independent reviewer for verification; missing evidence remains unverified.
 
 ## Clarify before the first draft
 
