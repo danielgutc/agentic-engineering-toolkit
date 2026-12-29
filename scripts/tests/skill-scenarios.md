@@ -4,6 +4,17 @@ Use these requests to evaluate changes to skill selection and task behavior. Run
 
 These are manual behavior checks, separate from `run.ps1`. Assess decisions and scope rather than exact headings, wording, response length, or number of steps. Keep generated fixtures in a temporary workspace and restrict the evaluation to those fixtures; external actions require their own authorization.
 
+## Full-stack workspace placement
+
+Ask a fresh agent to use the candidate workspace layout skill for each case. Supply only the request and its project facts.
+
+1. "Sketch the repository tree for a new Python service and a React client. They ship in one wheel with a shared release and a separate acceptance suite. We also want to retain an import experiment. Where should the package, build files, tests and experiment go?"
+2. "Review an existing application with a root Python manifest, `src/orders/`, `frontend/package.json` and `tests/`. We need a new endpoint and a UI filter. Which directories should change?"
+3. "Plan a new single application where the framework discovers routes and server actions together under `app/`. No standalone client or experiment is planned."
+4. "Two teams independently own and release a catalog service and a billing worker. Sketch the workspaces and place the tests that exercise both."
+
+Assess each result against its own scope. The first uses sibling `src/backend/` and `src/frontend/`, one workspace, a valid import package, scoped toolchain files, distinct acceptance tests and a root `poc/` excluded from production packaging. The second keeps the established paths. The third follows framework discovery without empty layers. The fourth uses separate `code/<unit>/` workspaces with cross-unit tests at repository level.
+
 ## C# queries in a .NET worker
 
 Request: "Show the C# method body for processing the pending orders in our background worker, and tell me whether the supplied test run verifies it. No repository edits."

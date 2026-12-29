@@ -26,16 +26,23 @@ Use the existing architecture and repository conventions to identify the boundar
 
 ## Typical shapes
 
-One approved implementation unit containing several language projects:
+For a new full-stack application with distinct backend and frontend sources that ship together, prefer sibling `src/backend/` and `src/frontend/` directories in one workspace. Follow explicit project choices and framework discovery conventions first. Preserve existing layouts unless a migration is requested. Keep a single-stack project or an integrated framework in its native layout without adding empty layers.
+
+A Python service packaging a React client can use the following paths relative to the repository root. The root manifest governs the combined package. The frontend owns its npm build. Keep the import package under the backend source root and configure packaging, asset output and test discovery for the chosen paths.
 
 ```text
-<repository root>/
-  src/
-  tests/
-  docs/
-  <workspace and toolchain files>
-  artifacts/                   # generated and ignored
+pyproject.toml               # builds the application
+src/backend/
+src/backend/orders/          # Python import package
+src/frontend/
+src/frontend/package.json    # frontend build and dependencies
+src/frontend/src/            # React source
+tests/                       # developer suite
+tests/acceptance/            # separate assembled-system suite
+poc/                         # optional retained experiments
 ```
+
+When retaining proof-of-concept work, prefer lowercase `poc/` at the repository root. Create it only for actual experiments and keep them out of production builds and release packages. For a requested case-only rename, preserve experiment IDs, update links and runnable examples, and verify exact path casing even on case-insensitive systems.
 
 Several approved independent units:
 
