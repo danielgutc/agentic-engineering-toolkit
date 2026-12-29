@@ -55,8 +55,28 @@ foreach ($key in $expectedSettings.Keys) {
     }
 }
 
+# Check the actual paths in the published example. Prompts in skill-scenarios.md cover when to use it.
+$layoutPath = Join-Path $repositoryRoot '.agents/skills/implementation-workspace-layout/SKILL.md'
+$layout = Get-Content -LiteralPath $layoutPath -Raw
+$trees = @([regex]::Matches($layout, '(?ms)^```text\r?\n(.*?)^```') |
+    ForEach-Object { $_.Groups[1].Value } |
+    Where-Object { $_ -cmatch '(?m)^src/(backend|frontend)/' })
+if ($trees.Count -ne 1) {
+    $errors.Add('Expected a single full-stack workspace example with sibling source paths.')
+} else {
+    $paths = @($trees[0] -split '\r?\n' | ForEach-Object { ($_ -split '\s+#', 2)[0].Trim() } | Where-Object { $_ })
+    foreach ($path in @('src/backend/', 'src/frontend/', 'tests/acceptance/', 'poc/')) {
+        if ($paths -cnotcontains $path) {
+            $errors.Add("Missing or incorrectly cased workspace path '$path'.")
+        }
+    }
+    if ($paths -match '^code/|^src/poc/|^(backend|frontend)/') {
+        $errors.Add('The single-application example contains a conflicting source or experiment root.')
+    }
+}
+
 if ($errors.Count -gt 0) {
     throw "Workspace guidance validation failed:`n- $($errors -join "`n- ")"
 }
 
-Write-Host 'Validated workspace-scoped .NET artifacts and C# explicit typing settings.'
+Write-Host 'Validated full-stack layout paths, .NET artifacts and C# explicit typing settings.'
