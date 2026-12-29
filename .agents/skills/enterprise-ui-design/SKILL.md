@@ -5,9 +5,11 @@ description: Design, build, refine, migrate or visually verify enterprise web in
 
 # Enterprise UI Design
 
-Help operators find a record, inspect it, follow a relationship, and resume work without losing their place. Use Cloudscape as the design foundation. Use its React kit when the project already uses it, explicitly chooses it, or delegates kit selection for a new React console. In an established stack, adapt the patterns to existing components unless a migration is approved.
+Help operators find a record, inspect it, follow a relationship, and resume work without losing their place. For a new enterprise UI, default to React, TypeScript, and Cloudscape unless an explicit project decision or user choice selects another stack. A backend stack alone does not establish an existing UI. For an existing UI, use its established stack and components; migration requires approval. Use Cloudscape as a design foundation when adapting patterns to another approved stack.
 
 Apply Langfuse's peek-in-place workflow and LiteLLM's approach to making room for the work without hiding primary navigation. Borrow these behaviors, not their dependencies or pixel values.
+
+At implementation handoff, record evidence of the actual React, TypeScript, and Cloudscape dependencies and the applied theme, or identify the approved alternative and its evidence. Give this evidence and the visual contract to the independent reviewer for verification; missing evidence remains unverified.
 
 ## Clarify before the first draft
 
@@ -94,7 +96,13 @@ Use these defaults where the workflow calls for a workspace shell; adapt them to
 - **Narrow layouts.** Where useful on desktop, collapse navigation to a named, keyboard-reachable icon rail with the active destination visible and a labeled way back to nested links. When the main workspace and a panel no longer fit, use labeled overlays instead of forcing a split. Keep text labels in the navigation drawer; provide Close and Escape, move focus into modal overlays, and restore focus to the trigger or a meaningful fallback on dismissal. Do not replace saved desktop widths with overlay widths.
 - **Optional workspace tools.** Where whole-project review is part of the task, offer a labeled preview action above the workspace. Open the full-project preview over the workspace without discarding edits, selection, or scroll; allow Close or Escape and return focus to the trigger. Where an in-context agent is useful, keep it closed until requested and let users move its floating window by dragging its header or using a keyboard-accessible move control. Keep the window inside the viewport and allow dismissal without losing workspace context. Use a labeled drawer or full-screen view when floating would obscure the work.
 
+### Completion evidence
+
+Carry the agreed mandatory visual and interaction checks into the implementation and independent review handoffs. Include a positive assertion that the primary work is visible in each tested state. A hidden work surface must fail even when the response still contains the expected text. Require both the application browser checks and a separate visual verdict. Missing or stale evidence is Unverified and blocks visual completion. An exemption requires an explicit owner decision for the rule, scope and revision.
+
 ## Deliver and verify
+
+**Pair visual review with executable checks.** For implemented or changed screens, use the [browser contract template](references/verification.md#executable-browser-contract) with the project's test runner. Reuse an existing equivalent. Exercise each affected state, including tabs and nested tables, and check every visible collection, not just the first one. Keep project-specific expectations and explicitly approved exceptions in the project. Run the checks before handoff; report failures, exceptions and untested states separately from the visual verdict. A skill instruction alone is not a CI gate.
 
 Before scaling a pattern, render one representative flow including its hardest state. Check [whole-screen quality, reference fidelity and task retention](references/verification.md) independently. Correct failures and recheck the affected states; report unresolved gaps. A working component or passing functional test does not establish visual quality.
 

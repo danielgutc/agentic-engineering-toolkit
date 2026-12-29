@@ -7,6 +7,14 @@ description: Design, implement, run, and diagnose integration, contract, end-to-
 
 Produce evidence that approved behavior works across component, process, data, and user-facing boundaries. Establish whether the task is an implementation owner's integration check or independent verification; the former supports handoff, while the latter provides a separate acceptance verdict.
 
+## Mandatory checks
+
+Carry each applicable mandatory rule from the agreed scope and skill versions into the existing test plan with its expected evidence and reviewer. Compare results with that plan before handoff. Missing, stale or unavailable evidence is Unverified. Failed or Unverified obligations block affected completion. Require an explicit owner decision with scope, revision and reason for each exemption. A developer pass leaves independent review pending.
+
+Use the [file obligation check](references/obligations.md) for a file-based handoff or an equivalent existing check. An explicitly designated service can enforce the same rule for its activity. Never infer service activation. Keep one authoritative record.
+
+For enterprise UI changes use the enterprise-ui-design visual contract. Run positive visibility and interaction assertions against the actual populated screen, including non-table views. Demonstrate that hiding the primary work fails the check. Measure the agreed layout and inspect the rendered states independently. Return distinct functional and visual verdicts.
+
 ## Workflow
 
 1. Map requirement identifiers, acceptance intent, interfaces, and risks to observable integrated scenarios.

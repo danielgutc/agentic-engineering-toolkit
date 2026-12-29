@@ -8,6 +8,10 @@ The toolkit separates three concerns:
 - Skills define how a repeatable engineering task is performed.
 - Project repositories define what must be built and which local rules apply.
 
+## Completion evidence
+
+Plan applicable mandatory skill checks before work and report results against the same revision. Failed or Unverified items block the affected handoff. Explicit project-owner exemptions are scoped and recorded. See the [standalone file validator](.agents/skills/integration-e2e-testing/references/obligations.md). A project that designates an enforcement service keeps results there. UI changes require both functional and rendered visual evidence.
+
 ## Repository layout
 
 ```text
@@ -104,7 +108,7 @@ To opt into explicit typing warnings, merge the [C# settings](.agents/skills/csh
 
 Use `dotnet-implementation` for hosting, service lifetimes, configuration and logging. Use `dotnet-testing` with the project's existing test runner to confirm the intended tests actually ran. Neither requires changing the solution layout; `dotnet-project-structure` remains specific to scaffolding and migration.
 
-Use `$enterprise-ui-design` for table-first consoles with collapsible icon-led navigation and multiple paths through related records. Preview from the row, navigate through record links rather than extra buttons, and reserve checkboxes for batch actions. Match the heights of single-line inputs and adjacent actions. Where the workflow needs a workspace shell, use an explicit context picker, independently resizable panes with matching toggles, and narrow-screen overlays instead of forced splits. Keep long sidebars in one scroll area and add secondary location text to distinguish similar destinations. The skill adapts to the approved stack without requiring a migration.
+Use `$enterprise-ui-design` for table-first consoles with collapsible icon-led navigation and multiple paths through related records. Preview from the row, navigate through record links rather than extra buttons, and reserve checkboxes for batch actions. Match the heights of single-line inputs and adjacent actions. Where the workflow needs a workspace shell, use an explicit context picker, independently resizable panes with matching toggles, and narrow-screen overlays instead of forced splits. Keep long sidebars in one scroll area and add secondary location text to distinguish similar destinations. For a new enterprise UI, the default is React, TypeScript, and Cloudscape unless an explicit project decision or user choice selects another stack. A backend stack alone does not establish an existing UI. Existing UIs retain their established stack unless migration is approved. The implementation handoff records evidence of the actual stack and applied theme for independent verification.
 
 Every table, including an empty or single-page table inside a tab, must show **Rows per page** above the column headers, at the right after any page buttons. At every nesting level, leave visible space between a bordered section and its parent. The [nested table comparison](.agents/skills/enterprise-ui-design/references/visual-examples/nested-tables.svg) illustrates both rules.
 

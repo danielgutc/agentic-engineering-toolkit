@@ -29,6 +29,8 @@ Skill routing:
 - Use $dotnet-project-structure after the owning workspace is known when scaffolding or adapting approved .NET 8+ solution and project structure.
 - Use $csharp-implementation for C# production and test code, $dotnet-implementation for .NET hosting and framework integration, and $dotnet-testing for .NET developer tests.
 - Use $test-driven-development for authorized behavior changes and defect fixes.
+- Use $enterprise-ui-design for enterprise UI work, including read-only views. Carry the approved visual contract into executable browser checks on populated states and report measured results separately from functionality.
+
 - Use $integration-e2e-testing for developer-owned checks across real boundaries before handoff.
 - Use $code-review when explicitly asked to review a branch, diff, or selected files before implementation or handoff.
 
